@@ -63,7 +63,10 @@ support period.
    starts a Paystack transaction.
 3. Customer pays on Paystack's secure page (card or MoMo).
 4. Paystack calls our webhook. The server verifies the signature and the
-   transaction, marks the order `paid`, reduces stock and sends both emails.
+   amount, marks the order `paid`, reduces stock and sends both emails.
+5. The customer returns to the success page, which also asks Paystack for the
+   result in case the webhook is late. Whichever arrives first wins; the
+   database function `mark_order_paid` makes sure it only happens once.
 
 The site never sees or stores card details.
 
@@ -141,7 +144,7 @@ reloads prices and stock from the database.
 
 ## 5. Build phases
 
-Progress: ✅ phase 1 · ✅ phase 2 · ✅ phase 3 · ⬜ phase 4 · ⬜ phase 5
+Progress: ✅ phase 1 · ✅ phase 2 · ✅ phase 3 · ✅ phase 4 · ⬜ phase 5
 
 1. **Setup**: Next.js project, Supabase helpers, environment variables,
    design basics (colours, fonts), site layout and page shells, Vercel deployment.

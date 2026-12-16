@@ -61,8 +61,7 @@ export default async function FashionPage() {
           <ul className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
             {featured.map((p) => (
               <li key={p.id}>
-                {/* Product pages arrive with the shop (step 4); link to the shop for now. */}
-                <ProductCard product={p} href="/shop" />
+                <ProductCard product={p} href={`/shop/${p.slug}`} />
               </li>
             ))}
           </ul>

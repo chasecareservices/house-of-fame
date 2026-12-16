@@ -1,6 +1,8 @@
 "use server";
 
 import { z } from "zod";
+import { businessEmail, sendEmail } from "@/lib/email";
+import { bookingNotificationEmail, enquiryNotificationEmail } from "@/lib/email-templates";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export type FormState = { ok?: boolean; error?: string; message?: string } | undefined;
@@ -64,10 +66,20 @@ export async function bookModel(_: FormState, formData: FormData): Promise<FormS
   });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 
-  const { error } = await createAdminClient().from("model_bookings").insert(parsed.data);
+  const db = createAdminClient();
+  const { error } = await db.from("model_bookings").insert(parsed.data);
   if (error) {
     console.error("booking:", error.message);
     return { error: genericError };
+  }
+
+  const to = businessEmail();
+  if (to) {
+    const { data: model } = parsed.data.model_id
+      ? await db.from("models").select("name").eq("id", parsed.data.model_id).maybeSingle()
+      : { data: null };
+    const mail = bookingNotificationEmail({ ...parsed.data, modelName: model?.name ?? null });
+    await sendEmail({ to, subject: mail.subject, html: mail.html, replyTo: parsed.data.email });
   }
   return { ok: true };
 }
@@ -93,6 +105,12 @@ export async function sendEnquiry(_: FormState, formData: FormData): Promise<For
   if (error) {
     console.error("enquiry:", error.message);
     return { error: genericError };
+  }
+
+  const to = businessEmail();
+  if (to) {
+    const mail = enquiryNotificationEmail(parsed.data);
+    await sendEmail({ to, subject: mail.subject, html: mail.html, replyTo: parsed.data.email });
   }
   return { ok: true };
 }

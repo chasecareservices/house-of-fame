@@ -43,6 +43,28 @@ Public forms (Book a Model, contact, newsletter) are saved by the server after
 validation and show up in the admin dashboard. A hidden "honeypot" field quietly
 drops most spam bots.
 
+## Shop, payments and email
+
+- The cart is kept in the visitor's browser. Prices and stock are always
+  re-checked on the server; the browser's prices are never trusted.
+- Checkout creates a `pending` order, then sends the customer to Paystack
+  (card or Mobile Money). When payment succeeds the order becomes `paid`, stock
+  goes down, and two emails go out: a confirmation to the customer and a
+  notification to `BUSINESS_EMAIL`.
+- If a payment comes in for an item that sold out meanwhile, the order is still
+  marked paid and a note is added to it in the admin dashboard so you can
+  contact the customer.
+- Book a Model requests and contact messages also email `BUSINESS_EMAIL`.
+
+**Paystack setup:** Dashboard → Settings → API Keys & Webhooks. Copy the secret
+key into `PAYSTACK_SECRET_KEY` and set the Webhook URL to
+`https://<your-domain>/api/paystack/webhook`. Use test keys until launch.
+After changing payment variables on Vercel, redeploy.
+
+**Resend setup:** verify the sending domain in Resend, create an API key, and
+set `RESEND_API_KEY`, `EMAIL_FROM` and `BUSINESS_EMAIL`. Without these the site
+still works; emails are just skipped and logged.
+
 ## Database
 
 Migrations live in `supabase/migrations/`, starter data in `supabase/seed.sql`.

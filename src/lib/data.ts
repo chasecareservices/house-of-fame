@@ -1,14 +1,18 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { tags } from "@/lib/cache-tags";
+import { compareSizes } from "@/lib/shop";
 import { createPublicClient } from "@/lib/supabase/public";
 import type {
+  Category,
   Event,
   EventMedia,
   Model,
   ModelImage,
   Product,
   ProductImage,
+  ProductVariant,
+  ShippingZone,
   SiteSettings,
   TeamMember,
 } from "@/lib/types";
@@ -170,4 +174,63 @@ function sortImages(products: ProductWithImages[]): ProductWithImages[] {
     ...p,
     product_images: [...p.product_images].sort((a, b) => a.sort_order - b.sort_order),
   }));
+}
+
+// --- Shop ---------------------------------------------------------------------
+
+export type ShopProduct = Product & {
+  product_images: ProductImage[];
+  product_variants: ProductVariant[];
+  categories: { name: string; slug: string } | null;
+};
+
+/** All published products with photos, sizes and category (about 20 at launch). */
+export async function getShopProducts(): Promise<ShopProduct[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(tags.products);
+  cacheTag(tags.categories);
+  const db = createPublicClient();
+  if (!db) return [];
+  const { data, error } = await db
+    .from("products")
+    .select("*, product_images(*), product_variants(*), categories(name, slug)")
+    .order("created_at", { ascending: false });
+  if (error) fail("products", error);
+  return (data as ShopProduct[]).map((p) => ({
+    ...p,
+    product_images: [...p.product_images].sort((a, b) => a.sort_order - b.sort_order),
+    product_variants: [...p.product_variants].sort(
+      (a, b) => a.sort_order - b.sort_order || compareSizes(a.size, b.size),
+    ),
+  }));
+}
+
+export async function getShopProduct(slug: string): Promise<ShopProduct | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(tags.products);
+  return (await getShopProducts()).find((p) => p.slug === slug) ?? null;
+}
+
+export async function getCategories(): Promise<Category[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(tags.categories);
+  const db = createPublicClient();
+  if (!db) return [];
+  const { data, error } = await db.from("categories").select("*").order("sort_order").order("name");
+  if (error) fail("categories", error);
+  return data as Category[];
+}
+
+export async function getShippingZones(): Promise<ShippingZone[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(tags.shipping);
+  const db = createPublicClient();
+  if (!db) return [];
+  const { data, error } = await db.from("shipping_zones").select("*").order("sort_order");
+  if (error) fail("delivery zones", error);
+  return data as ShippingZone[];
 }
