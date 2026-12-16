@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
+  openGraph: { siteName: site.name, locale: "en_GH", type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

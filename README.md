@@ -103,3 +103,4 @@ docs/PLAN.md           project plan and database design
 
 The repo is deployed on Vercel. Add the variables from `.env.example` in the
 Vercel project settings, and run the migrations on the hosted Supabase project.
+The full go-live list is in [docs/LAUNCH.md](docs/LAUNCH.md).

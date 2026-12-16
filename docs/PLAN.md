@@ -144,7 +144,7 @@ reloads prices and stock from the database.
 
 ## 5. Build phases
 
-Progress: ✅ phase 1 · ✅ phase 2 · ✅ phase 3 · ✅ phase 4 · ⬜ phase 5
+Progress: ✅ phase 1 · ✅ phase 2 · ✅ phase 3 · ✅ phase 4 · 🟡 phase 5 (code done; see docs/LAUNCH.md)
 
 1. **Setup**: Next.js project, Supabase helpers, environment variables,
    design basics (colours, fonts), site layout and page shells, Vercel deployment.

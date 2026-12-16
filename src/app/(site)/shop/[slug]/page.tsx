@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { AddToCart } from "@/components/shop/add-to-cart";
 import { ProductPhotos } from "@/components/shop/product-photos";
 import { getShopProduct } from "@/lib/data";
+import { site } from "@/lib/site";
 import { publicUrl } from "@/lib/storage";
 
 export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): Promise<Metadata> {
@@ -41,8 +42,33 @@ async function ProductDetails({ params }: Pick<PageProps<"/shop/[slug]">, "param
     return url ? [{ url, alt: i.alt || product.name }] : [];
   });
 
+  // Structured data so search engines can show price and availability.
+  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description || undefined,
+    image: photos.map((p) => p.url),
+    sku: product.slug,
+    brand: { "@type": "Brand", name: site.name },
+    offers: product.product_variants.map((v) => ({
+      "@type": "Offer",
+      sku: v.sku || undefined,
+      name: [v.size, v.colour].filter(Boolean).join(" / ") || product.name,
+      price: ((v.price_override ?? product.price) / 100).toFixed(2),
+      priceCurrency: "GHS",
+      availability: v.stock_qty > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      url: `${base}/shop/${product.slug}`,
+    })),
+  };
+
   return (
     <div className="mt-6 grid gap-10 md:grid-cols-2 lg:gap-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <ProductPhotos photos={photos} name={product.name} />
       <div>
         {product.categories && (
