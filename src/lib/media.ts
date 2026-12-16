@@ -1,0 +1,27 @@
+/** Turns a YouTube or Vimeo link into a privacy-friendly embed URL. */
+export function videoEmbedUrl(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\.|^m\./, "");
+    let id: string | null = null;
+    if (host === "youtu.be") id = u.pathname.slice(1);
+    else if (host === "youtube.com") {
+      id = u.searchParams.get("v") ?? u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1] ?? null;
+    }
+    if (id && /^[\w-]{6,20}$/.test(id)) return `https://www.youtube-nocookie.com/embed/${id}`;
+    if (host === "vimeo.com") {
+      const vid = u.pathname.match(/^\/(\d+)/)?.[1];
+      if (vid) return `https://player.vimeo.com/video/${vid}`;
+    }
+  } catch {
+    // fall through
+  }
+  return null;
+}
+
+/** wa.me link from a phone number such as "+233 20 123 4567". */
+export function whatsappLink(number: string): string | null {
+  const digits = number.replace(/\D/g, "");
+  return digits.length >= 9 ? `https://wa.me/${digits}` : null;
+}

@@ -5,12 +5,17 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { navigation, site } from "@/lib/site";
 
-export function SiteHeader() {
-  const pathname = usePathname();
+/** Header that highlights the current page. Render inside <Suspense>. */
+export function SiteHeaderWithPath() {
+  return <SiteHeader pathname={usePathname()} />;
+}
+
+/** Header without a highlighted page; used as the Suspense fallback. */
+export function SiteHeader({ pathname = null }: { pathname?: string | null }) {
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">

@@ -1,6 +1,6 @@
 /**
- * Site-wide settings. Brand name, tagline and social links are placeholders
- * until the client supplies them; later they move to the site_settings table.
+ * Fixed site details. Brand name and tagline are placeholders until the client
+ * confirms them. Editable text, contacts and social links live in Admin → Settings.
  */
 export const site = {
   name: "House of Fame",
@@ -8,11 +8,6 @@ export const site = {
   description:
     "Discover the latest collection, meet our models, and shop online with card or Mobile Money.",
   location: "Accra, Ghana",
-  social: [
-    { label: "Instagram", href: "#" },
-    { label: "TikTok", href: "#" },
-    { label: "Facebook", href: "#" },
-  ],
 } as const;
 
 export const navigation = [

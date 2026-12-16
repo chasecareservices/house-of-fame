@@ -1,17 +1,61 @@
 import type { Metadata } from "next";
-import { ComingSoon, PageIntro } from "@/components/page-intro";
+import Image from "next/image";
+import { PageIntro } from "@/components/page-intro";
+import { EmptyNote, Section } from "@/components/site/section";
+import { getTeam } from "@/lib/data";
+import { publicUrl } from "@/lib/storage";
 
-export const metadata: Metadata = { title: "Team" };
+export const metadata: Metadata = { title: "Team", description: "The people behind the brand." };
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const team = await getTeam();
+
   return (
     <>
       <PageIntro title="Team">The people behind the brand.</PageIntro>
-      <ComingSoon
-        items={[
-          "Team members with photos, roles and short bios",
-        ]}
-      />
+      <Section title="Meet the team">
+        {team.length === 0 ? (
+          <EmptyNote>Team profiles are coming soon.</EmptyNote>
+        ) : (
+          <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {team.map((m) => {
+              const photo = publicUrl("team", m.photo_path);
+              const links = [
+                { label: "Instagram", href: m.instagram_url },
+                { label: "TikTok", href: m.tiktok_url },
+                { label: "LinkedIn", href: m.linkedin_url },
+              ].filter((l) => l.href);
+              return (
+                <li key={m.id}>
+                  <div className="relative aspect-square overflow-hidden rounded-2xl bg-surface">
+                    {photo ? (
+                      <Image src={photo} alt={m.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                    ) : (
+                      <div className="flex h-full items-center justify-center font-display text-6xl text-border">
+                        {m.name.slice(0, 1)}
+                      </div>
+                    )}
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-bold">{m.name}</h3>
+                  {m.role && <p className="text-sm font-semibold text-brand">{m.role}</p>}
+                  {m.bio && <p className="mt-2 whitespace-pre-line text-muted">{m.bio}</p>}
+                  {links.length > 0 && (
+                    <ul className="mt-3 flex gap-4 text-sm font-medium">
+                      {links.map((l) => (
+                        <li key={l.label}>
+                          <a href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
+                            {l.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Section>
     </>
   );
 }

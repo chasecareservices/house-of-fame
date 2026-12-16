@@ -1,13 +1,32 @@
 import Link from "next/link";
+import { NewsletterForm } from "@/components/forms/newsletter-form";
+import { SocialLinks } from "@/components/site/social-links";
+import { getSettings } from "@/lib/data";
 import { navigation, site } from "@/lib/site";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const settings = await getSettings();
+
   return (
     <footer className="mt-24 bg-foreground text-background">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
-        <div>
-          <p className="font-display text-xl font-bold">{site.name}</p>
-          <p className="mt-2 text-sm opacity-75">{site.location}</p>
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+        <div className="space-y-3">
+          <p className="font-display text-2xl font-bold">{site.name}</p>
+          <p className="text-sm whitespace-pre-line opacity-75">{settings.address || site.location}</p>
+          {settings.contact_phone && (
+            <p className="text-sm">
+              <a href={`tel:${settings.contact_phone}`} className="opacity-80 hover:text-accent">
+                {settings.contact_phone}
+              </a>
+            </p>
+          )}
+          {settings.contact_email && (
+            <p className="text-sm">
+              <a href={`mailto:${settings.contact_email}`} className="opacity-80 hover:text-accent">
+                {settings.contact_email}
+              </a>
+            </p>
+          )}
         </div>
 
         <nav aria-label="Footer">
@@ -22,15 +41,11 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <ul className="flex gap-4 text-sm md:justify-end">
-          {site.social.map((s) => (
-            <li key={s.label}>
-              <a href={s.href} className="opacity-80 hover:text-accent hover:opacity-100">
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="space-y-4">
+          <p className="font-semibold">Get the latest drops and show dates</p>
+          <NewsletterForm tone="dark" />
+          <SocialLinks settings={settings} className="text-background/80 hover:text-accent" />
+        </div>
       </div>
       <p className="border-t border-white/10 py-4 text-center text-xs opacity-60">
         © {site.name}. All rights reserved.

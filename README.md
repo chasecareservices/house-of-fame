@@ -33,6 +33,16 @@ Admins can manage products (sizes, stock, photos), categories, delivery zones,
 orders, models, model bookings, shows & events, team, enquiries, newsletter
 subscribers (CSV download) and site settings.
 
+## How content updates
+
+Public pages are cached for speed. Saving anything in the admin dashboard
+refreshes the affected pages immediately. Changes made directly in the database
+(SQL editor or Table editor) appear within an hour.
+
+Public forms (Book a Model, contact, newsletter) are saved by the server after
+validation and show up in the admin dashboard. A hidden "honeypot" field quietly
+drops most spam bots.
+
 ## Database
 
 Migrations live in `supabase/migrations/`, starter data in `supabase/seed.sql`.
