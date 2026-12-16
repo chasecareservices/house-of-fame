@@ -103,7 +103,7 @@ Order status: `pending → paid → shipped → delivered`, or `failed` / `cance
 - **site_settings**: About text, mission, vision, policies, social links, contact details, all editable in the admin dashboard
 
 ### Storage buckets
-`products`, `models`, `events`, `team`
+`products`, `models`, `events`, `team`, `site` (homepage banner)
 
 ### Security (row-level security)
 - Visitors can read **published** content only.
@@ -140,6 +140,8 @@ The cart is stored in the visitor's browser. At checkout the server always
 reloads prices and stock from the database.
 
 ## 5. Build phases
+
+Progress: ✅ phase 1 · ✅ phase 2 · ⬜ phase 3 · ⬜ phase 4 · ⬜ phase 5
 
 1. **Setup**: Next.js project, Supabase helpers, environment variables,
    design basics (colours, fonts), site layout and page shells, Vercel deployment.
