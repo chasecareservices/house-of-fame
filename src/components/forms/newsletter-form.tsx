@@ -49,7 +49,7 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" | "
           type="submit"
           disabled={pending}
           className={`shrink-0 rounded-full px-6 py-3 text-sm font-semibold hover:opacity-90 disabled:opacity-50 ${
-            tone === "brand" ? "bg-foreground text-background" : "bg-brand text-brand-foreground"
+            tone === "light" ? "bg-brand text-brand-foreground" : "bg-accent text-foreground"
           }`}
         >
           {pending ? "…" : "Subscribe"}

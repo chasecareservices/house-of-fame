@@ -41,7 +41,7 @@ export default async function FashionPage() {
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
               href="/shop"
-              className="rounded-full bg-brand px-8 py-3 font-semibold text-brand-foreground transition hover:opacity-90"
+              className="rounded-full bg-accent px-8 py-3 font-semibold text-foreground transition hover:bg-accent-light"
             >
               Shop Now
             </Link>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -19,9 +20,10 @@ export function SiteHeader({ pathname = null }: { pathname?: string | null }) {
     pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 bg-brand text-white shadow-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-display text-xl font-bold tracking-wide">
+        <Link href="/" className="flex items-center gap-2.5 font-display text-xl font-semibold tracking-wide">
+          <Image src="/brand/hof-mark.png" alt="" width={273} height={282} priority className="h-10 w-auto" />
           {site.name}
         </Link>
 
@@ -32,7 +34,7 @@ export function SiteHeader({ pathname = null }: { pathname?: string | null }) {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="transition-colors hover:text-brand aria-[current=page]:text-brand"
+                  className="transition-colors hover:text-accent aria-[current=page]:text-accent"
                 >
                   {item.label}
                 </Link>
@@ -45,7 +47,7 @@ export function SiteHeader({ pathname = null }: { pathname?: string | null }) {
           <CartLink />
           <button
             type="button"
-            className="rounded-md p-2 md:hidden"
+            className="rounded-md p-2 hover:text-accent md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -59,7 +61,7 @@ export function SiteHeader({ pathname = null }: { pathname?: string | null }) {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-border md:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-white/15 md:hidden">
           <ul className="flex flex-col px-4 py-2">
             {navigation.map((item) => (
               <li key={item.href}>
@@ -67,7 +69,7 @@ export function SiteHeader({ pathname = null }: { pathname?: string | null }) {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="block py-3 font-medium aria-[current=page]:text-brand"
+                  className="block py-3 font-medium aria-[current=page]:text-accent"
                 >
                   {item.label}
                 </Link>

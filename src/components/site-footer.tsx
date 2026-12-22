@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { SocialLinks } from "@/components/site/social-links";
@@ -11,7 +12,7 @@ export async function SiteFooter() {
     <footer className="mt-24 bg-foreground text-background">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 [&>*]:min-w-0">
         <div className="space-y-3">
-          <p className="font-display text-2xl font-bold">{site.name}</p>
+          <Image src="/brand/hof-logo.png" alt={site.name} width={576} height={425} className="h-28 w-auto" />
           <p className="text-sm whitespace-pre-line opacity-75">{settings.address || site.location}</p>
           {settings.contact_phone && (
             <p className="text-sm">

@@ -1,12 +1,12 @@
 /**
- * Fixed site details. Brand name and tagline are placeholders until the client
- * confirms them. Editable text, contacts and social links live in Admin → Settings.
+ * Fixed site details. Editable text, contacts and social links live in
+ * Admin → Settings.
  */
 export const site = {
   name: "House of Fame",
-  tagline: "Fashion, models and shows from Accra",
+  tagline: "Talents · Content · Events · Media",
   description:
-    "Discover the latest collection, meet our models, and shop online with card or Mobile Money.",
+    "Accra-based agency for models and talent, events, fashion shows and content. Book a model, see our shows, and shop clothing and accessories online.",
   location: "Accra, Ghana",
 } as const;
 
