@@ -1,0 +1,47 @@
+# Applies new database migrations (supabase/migrations) to the hosted
+# Supabase project whenever they land on main. Can also be run by hand:
+# GitHub → Actions → Database migrations → Run workflow.
+#
+# Needs one repository secret (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL  Supabase → Connect → "Session pooler" connection string,
+#                    with [YOUR-PASSWORD] replaced by the database password.
+# (The pooler is used because GitHub's runners can't reach the IPv6-only
+# direct connection.)
+
+name: Database migrations
+
+on:
+  push:
+    branches: [main]
+    paths: ["supabase/migrations/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: database-migrations
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+
+      - name: Check the secret is set
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Add the SUPABASE_DB_URL secret under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+
+      # This CLI targets the local database unless --remote is given.
+      - name: Show migrations
+        run: supabase migration list --remote="$SUPABASE_DB_URL"
+
+      - name: Apply migrations
+        run: supabase db push --remote="$SUPABASE_DB_URL" --yes

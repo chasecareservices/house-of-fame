@@ -1,13 +1,3 @@
--- Starter data. Fees are placeholders (in pesewas) until the client confirms them.
-
-insert into public.categories (name, slug, sort_order) values
-  ('Women', 'women', 1),
-  ('Men', 'men', 2),
-  ('Accessories', 'accessories', 3)
-on conflict (slug) do nothing;
-
-insert into public.shipping_zones (name, fee, estimated_days, sort_order) values
-  ('Accra', 3000, '1–2 days', 1),
-  ('Rest of Ghana', 6000, '2–5 days', 2),
-  ('International', 50000, '7–14 days', 3)
-on conflict (name) do nothing;
+-- Local-only sample data goes here (runs on `npm run db:reset`).
+-- Starter categories and delivery zones are in
+-- migrations/20261218000000_starter_data.sql so they reach the hosted database too.

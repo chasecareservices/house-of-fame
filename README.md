@@ -67,14 +67,15 @@ still works; emails are just skipped and logged.
 
 ## Database
 
-Migrations live in `supabase/migrations/`, starter data in `supabase/seed.sql`.
+Migrations live in `supabase/migrations/` (including the starter categories and
+delivery zones). `supabase/seed.sql` is for local-only sample data.
 
 | Command | What it does |
 |---|---|
 | `npm run db:start` | Start local Supabase |
 | `npm run db:reset` | Rebuild the local database from migrations + seed |
 | `npm run db:stop` | Stop local Supabase |
-| `npx supabase link` then `npx supabase db push` | Apply migrations to the hosted project |
+| GitHub → Actions → Database migrations | Apply migrations to the hosted project (runs automatically when migrations change on `main`) |
 
 Security is enforced in the database with row-level security: visitors can only
 read published content; orders, bookings and messages are only visible to admins.
