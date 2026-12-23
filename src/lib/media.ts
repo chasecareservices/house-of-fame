@@ -22,7 +22,9 @@ export function videoEmbedUrl(url: string | null): string | null {
 
 /** wa.me link from a phone number such as "+233 20 123 4567". */
 export function whatsappLink(number: string): string | null {
-  const digits = number.replace(/\D/g, "");
+  let digits = number.replace(/\D/g, "");
+  // A local Ghana number ("0530472308") becomes international ("233530472308").
+  if (/^0\d{9}$/.test(digits)) digits = `233${digits.slice(1)}`;
   return digits.length >= 9 ? `https://wa.me/${digits}` : null;
 }
 
