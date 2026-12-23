@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 import { ContactForm } from "@/components/forms/contact-form";
 import { BrandCard, TextCard } from "@/components/site/footprints";
+import { Gallery } from "@/components/site/gallery";
 import { Section } from "@/components/site/section";
 import { SocialLinks } from "@/components/site/social-links";
 import { getSettings } from "@/lib/data";
 import { brands, clients, honours, shows } from "@/lib/footprints";
 import { phoneNumbers, whatsappLink } from "@/lib/media";
+import { work } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -45,6 +47,18 @@ export default async function AboutPage() {
               </ul>
             </div>
           </div>
+        </div>
+      </Section>
+
+      <Section id="work" eyebrow="Portfolio" title="Our work" className="pt-0">
+        <div className="space-y-12">
+          {work.map((g) => (
+            <div key={g.client}>
+              <h3 className="font-display text-xl font-semibold">{g.client}</h3>
+              <p className="mt-1 mb-4 text-sm text-muted">{g.note}</p>
+              <Gallery photos={g.photos} aspect="aspect-[4/5]" columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" />
+            </div>
+          ))}
         </div>
       </Section>
 

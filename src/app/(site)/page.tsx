@@ -7,6 +7,7 @@ import { SocialLinks } from "@/components/site/social-links";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { getEvents, getFeaturedProducts, getLookbook, getSettings } from "@/lib/data";
 import { site } from "@/lib/site";
+import { workHighlights } from "@/lib/work";
 import { publicUrl } from "@/lib/storage";
 
 export default async function FashionPage() {
@@ -107,6 +108,11 @@ export default async function FashionPage() {
           </div>
         </div>
       </section>
+
+      {/* Our work */}
+      <Section eyebrow="Our work" title="Campaigns for TECNO, Infinix & Woodin" link={{ label: "See all our work", href: "/about#work" }}>
+        <Gallery photos={workHighlights} aspect="aspect-[4/5]" columns="grid-cols-2 sm:grid-cols-3" />
+      </Section>
 
       {/* Next show */}
       {nextEvent && (
