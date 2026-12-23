@@ -10,6 +10,8 @@ import {
   removeFiles,
   insertWithSlug,
   int,
+  makeSlug,
+  UNIQUE_VIOLATION,
   text,
 } from "@/lib/admin-actions";
 import { tags } from "@/lib/cache-tags";
@@ -42,10 +44,19 @@ export async function updateModel(id: string, _: ActionState, formData: FormData
   const { supabase } = await requireAdmin();
   const row = readModel(formData);
   if (!row.name) return { error: "Name is required." };
-  const { error } = await supabase.from("models").update(row).eq("id", id);
-  if (error) return { error: friendlyError(error) };
-  changed(tags.models);
-  return { message: "Saved." };
+  const { data: current } = await supabase.from("models").select("slug").eq("id", id).single();
+  // Draft profiles (slug "draft-…") get a web address from their real name on the first save.
+  const isDraft = current?.slug.startsWith("draft-") && !/^Model \d/.test(row.name);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const update = isDraft ? { ...row, slug: makeSlug(row.name, attempt) } : row;
+    const { error } = await supabase.from("models").update(update).eq("id", id);
+    if (!error) {
+      changed(tags.models);
+      return { message: "Saved." };
+    }
+    if (!isDraft || error.code !== UNIQUE_VIOLATION) return { error: friendlyError(error) };
+  }
+  return { error: "Could not create a unique web address. Try a different name." };
 }
 
 export async function deleteModel(id: string) {

@@ -82,7 +82,8 @@ type StorageRemover = {
 
 /** Deletes files from a bucket. Failures are logged, not shown: the row is already gone. */
 export async function removeFiles(supabase: unknown, bucket: string, paths: (string | null | undefined)[]) {
-  const list = paths.filter((p): p is string => Boolean(p));
+  // Site files (paths starting with "/") are not in storage, so there is nothing to delete.
+  const list = paths.filter((p): p is string => Boolean(p) && !p!.startsWith("/"));
   if (!list.length) return;
   const { error } = await (supabase as StorageRemover).storage.from(bucket).remove(list);
   if (error) console.error(`Could not delete files from ${bucket}:`, error.message);
