@@ -40,15 +40,15 @@ export function ShopProductCard({ product }: { product: ShopProduct }) {
           </div>
         )}
         {max <= 0 ? (
-          <span className="absolute top-3 left-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-foreground">
+          <span className="absolute top-3 left-3 bg-accent px-3 py-1 text-xs font-semibold text-foreground">
             Coming soon
           </span>
         ) : stock === 0 ? (
-          <span className="absolute top-3 left-3 rounded-full bg-foreground px-3 py-1 text-xs font-semibold text-background">
+          <span className="absolute top-3 left-3 bg-foreground px-3 py-1 text-xs font-semibold text-background">
             Sold out
           </span>
         ) : stock <= LOW_STOCK ? (
-          <span className="absolute top-3 left-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-foreground">
+          <span className="absolute top-3 left-3 bg-accent px-3 py-1 text-xs font-semibold text-foreground">
             Only {stock} left
           </span>
         ) : null}

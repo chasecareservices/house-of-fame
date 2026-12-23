@@ -16,7 +16,7 @@ export default async function EventsPage() {
     <>
       <PageIntro title="Shows & Events" />
 
-      <Section eyebrow="Save the date" title="Upcoming">
+      <Section title="Upcoming">
         {upcoming.length === 0 ? (
           <EmptyNote>No upcoming shows announced yet. Subscribe below to hear first.</EmptyNote>
         ) : (
@@ -31,7 +31,7 @@ export default async function EventsPage() {
       </Section>
 
       {past.length > 0 && (
-        <Section eyebrow="Galleries" title="Past shows">
+        <Section title="Past shows">
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {past.map((e) => (
               <li key={e.id}>

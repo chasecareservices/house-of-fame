@@ -31,7 +31,7 @@ export function PublicForm({
   if (state?.ok) {
     return (
       <div role="status" className="rounded-xl border border-border bg-surface p-6">
-        <p className="font-display text-xl font-bold">{successTitle}</p>
+        <p className="font-display text-xl font-medium">{successTitle}</p>
         <p className="mt-1 text-muted">{state.message ?? successText}</p>
       </div>
     );
@@ -61,7 +61,7 @@ export function PublicForm({
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-brand px-8 py-3 font-semibold text-brand-foreground transition hover:opacity-90 disabled:opacity-50"
+        className="bg-foreground px-10 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase transition hover:bg-brand disabled:opacity-50"
       >
         {pending ? "Sending…" : submitLabel}
       </button>

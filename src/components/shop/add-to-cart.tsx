@@ -79,7 +79,7 @@ export function AddToCart({
                 type="button"
                 onClick={() => chooseColour(c)}
                 aria-pressed={c === colour}
-                className="rounded-full border border-border px-4 py-2 text-sm aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+                className="border border-border px-4 py-2 text-sm aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
               >
                 {c || "Standard"}
               </button>
@@ -119,7 +119,7 @@ export function AddToCart({
         type="button"
         onClick={add}
         disabled={!canAdd}
-        className="w-full rounded-full bg-brand px-8 py-4 font-semibold text-brand-foreground transition hover:opacity-90 disabled:opacity-50"
+        className="w-full bg-foreground px-10 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase hover:bg-brand transition hover:opacity-90 disabled:opacity-50"
       >
         {!selected ? (showSizes ? "Choose a size" : "Choose an option") : canAdd ? "Add to cart" : "No more in stock"}
       </button>

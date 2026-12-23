@@ -1,10 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { EventCard, ProductCard } from "@/components/site/cards";
 import { Gallery } from "@/components/site/gallery";
 import { HeroSlideshow, type Slide } from "@/components/site/hero-slideshow";
 import { Section } from "@/components/site/section";
-import { SocialLinks } from "@/components/site/social-links";
-import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { getEvents, getFeaturedProducts, getLookbook, getSettings } from "@/lib/data";
 import type { Metadata } from "next";
 import { phoneNumbers } from "@/lib/media";
@@ -63,62 +62,93 @@ export default async function FashionPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationLd) }} />
-      {/* Hero: text with a model slideshow (background on phones, framed panel on large screens) */}
-      <section className="relative isolate overflow-hidden bg-foreground text-background">
-        <HeroSlideshow slides={slides} className="absolute inset-0 -z-10 lg:hidden" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground via-foreground/75 to-foreground/30 lg:hidden" />
-        {/* Soft gold glow behind the frame */}
-        <div
-          className="absolute top-1/2 right-[-10%] -z-10 hidden size-[40rem] -translate-y-1/2 rounded-full bg-accent/10 blur-3xl lg:block"
-          aria-hidden="true"
-        />
+      {/* Hero: model slideshow. Phones: full screen behind the title. Large screens: title on the
+          left, the photos in a full-height panel on the right (portrait photos crop best that way). */}
+      <section className="relative isolate overflow-hidden bg-foreground text-white lg:grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
+        <div className="relative flex min-h-[calc(100svh-4rem)] items-end lg:order-2 lg:min-h-0">
+          <HeroSlideshow slides={slides} className="absolute inset-0" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent lg:from-black/40 lg:via-transparent" />
+        </div>
 
-        <div className="mx-auto grid min-h-[80vh] max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 lg:min-h-[85vh] lg:grid-cols-[1.1fr_1fr] lg:py-20">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-accent">Accra · Since 2014</p>
-            <h1 className="mt-4 max-w-3xl font-display text-5xl leading-tight font-bold sm:text-7xl">
-              {settings.hero_title || site.name}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg opacity-90">{settings.hero_subtitle || site.tagline}</p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link
-                href="/shop"
-                className="rounded-full bg-accent px-8 py-3 font-semibold text-foreground transition hover:bg-accent-light"
-              >
-                Shop Now
-              </Link>
-              <Link
-                href="/models"
-                className="rounded-full border border-background/50 px-8 py-3 font-semibold transition hover:border-accent hover:text-accent"
-              >
-                Book a model
-              </Link>
-            </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-28 sm:px-6 lg:pointer-events-auto lg:static lg:flex lg:flex-col lg:justify-end lg:px-12 lg:pb-16 xl:pl-[max(3rem,calc((100vw-72rem)/2+1.5rem))]">
+          <p className="text-[0.7rem] tracking-[0.35em] uppercase opacity-85">Accra · Since 2014</p>
+          <h1 className="mt-5 font-display text-6xl leading-[0.95] font-medium sm:text-8xl">
+            {settings.hero_title || site.name}
+          </h1>
+          <p className="mt-6 text-sm tracking-[0.25em] uppercase opacity-90">{settings.hero_subtitle || site.tagline}</p>
+          <div className="pointer-events-auto mt-10 flex flex-wrap gap-3">
             <Link
-              href="/events"
-              className="mt-8 inline-block text-sm font-medium opacity-80 transition hover:text-accent hover:opacity-100"
+              href="/models"
+              className="bg-white px-8 py-4 text-xs font-medium tracking-[0.2em] text-foreground uppercase transition hover:bg-accent"
             >
-              Shows & Events →
+              Book a model
+            </Link>
+            <Link
+              href="/shop"
+              className="border border-white/70 px-8 py-4 text-xs font-medium tracking-[0.2em] uppercase transition hover:bg-white hover:text-foreground"
+            >
+              Shop now
             </Link>
           </div>
+        </div>
+      </section>
 
-          {/* Framed slideshow with a gold offset border */}
-          <div className="relative mx-auto hidden w-full max-w-md lg:block">
-            <div
-              className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border-2 border-accent/70"
-              aria-hidden="true"
+      {/* Our work */}
+      <Section title="Our work" link={{ label: "See all our work", href: "/about#work" }}>
+        <Gallery photos={workHighlights} aspect="aspect-[4/5]" columns="grid-cols-2 sm:grid-cols-3" />
+      </Section>
+
+
+      {/* Who we are: the team photo beside the client's About text and an index of the site */}
+      <section className="border-y border-border bg-white">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 md:grid-cols-2 md:items-center lg:gap-20">
+          <div className="relative aspect-[4/5] overflow-hidden bg-surface">
+            <Image
+              src="/team/team-group-2.webp"
+              alt="The House of Fame team"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
             />
-            <HeroSlideshow
-              slides={slides}
-              className="relative aspect-[4/5] rounded-[2rem] bg-brand shadow-2xl shadow-black/40"
-            />
+          </div>
+          <div>
+            <h2 className="font-display text-4xl font-medium sm:text-5xl">{site.name}</h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted">{teaser || site.description}</p>
+            <Link
+              href="/about"
+              className="mt-6 inline-block text-xs font-medium tracking-[0.2em] uppercase underline underline-offset-8"
+            >
+              About us
+            </Link>
+            <nav aria-label="Explore" className="mt-12">
+              <ul className="border-t border-foreground/15">
+                {[
+                  { href: "/models", label: "Models" },
+                  { href: "/events", label: "Shows & Events" },
+                  { href: "/team", label: "Team" },
+                  { href: "/shop", label: "Shop" },
+                ].map((l, i) => (
+                  <li key={l.href} className="border-b border-foreground/15">
+                    <Link href={l.href} className="group flex items-baseline gap-6 py-4">
+                      <span className="text-xs text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-display text-2xl transition group-hover:translate-x-1 group-hover:text-brand">
+                        {l.label}
+                      </span>
+                      <span className="ml-auto text-muted transition group-hover:text-foreground" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </section>
 
       {/* Featured products */}
       {featured.length > 0 && (
-        <Section eyebrow="Shop the collection" title="Featured pieces" link={{ label: "Shop all", href: "/shop" }}>
+        <Section title="Featured pieces" link={{ label: "Shop all", href: "/shop" }}>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
             {featured.map((p) => (
               <li key={p.id}>
@@ -131,7 +161,7 @@ export default async function FashionPage() {
 
       {/* Lookbook */}
       {lookbook.length > 0 && (
-        <Section eyebrow="Lookbook" title="The designs">
+        <Section title="The designs">
           <Gallery
             columns="grid-cols-2 sm:grid-cols-4"
             photos={lookbook.flatMap((l) => {
@@ -142,77 +172,15 @@ export default async function FashionPage() {
         </Section>
       )}
 
-      {/* Brand teaser */}
-      <section className="bg-surface">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 md:grid-cols-2 md:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand">Our story</p>
-            <h2 className="mt-1 font-display text-3xl font-bold sm:text-4xl">Talents, content, events & media</h2>
-            <p className="mt-4 text-lg text-muted">
-              {teaser || site.description}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-              <Link href="/about" className="font-semibold text-brand hover:underline">
-                About us →
-              </Link>
-              <Link href="/about#footprints" className="font-semibold text-brand hover:underline">
-                Our footprints →
-              </Link>
-            </div>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <TeaserLink
-              href="/models"
-              title="Our models" />
-            <TeaserLink href="/events" title="Shows & events" />
-            <TeaserLink href="/team" title="The team" />
-            <TeaserLink
-              href="/shop"
-              title="Shop online" />
-          </div>
-        </div>
-      </section>
-
-      {/* Our work */}
-      <Section
-        eyebrow="Portfolio"
-        title="Our work"
-        link={{ label: "See all our work", href: "/about#work" }}
-      >
-        <Gallery photos={workHighlights} aspect="aspect-[4/5]" columns="grid-cols-2 sm:grid-cols-3" />
-      </Section>
-
       {/* Next show */}
       {nextEvent && (
-        <Section eyebrow="Coming up" title="Next show" link={{ label: "All shows & events", href: "/events" }}>
+        <Section title="Next show" link={{ label: "All shows & events", href: "/events" }}>
           <div className="max-w-xl">
             <EventCard event={nextEvent} />
           </div>
         </Section>
       )}
-
-      {/* Newsletter & social */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="rounded-2xl bg-brand px-6 py-12 text-brand-foreground sm:px-12">
-          <h2 className="font-display text-3xl font-bold">Be first to know</h2>
-          <p className="mt-2 max-w-xl opacity-90">New collections, restocks and show dates, straight to your inbox.</p>
-          <div className="mt-6">
-            <NewsletterForm tone="brand" />
-          </div>
-          <div className="mt-6">
-            <SocialLinks settings={settings} className="underline-offset-4 hover:underline" />
-          </div>
-        </div>
-      </section>
     </>
-  );
-}
-
-function TeaserLink({ href, title }: { href: string; title: string }) {
-  return (
-    <Link href={href} className="group rounded-xl border border-border bg-white p-5 transition hover:border-brand">
-      <p className="font-display text-lg font-bold group-hover:text-brand">{title}</p>
-    </Link>
   );
 }
 

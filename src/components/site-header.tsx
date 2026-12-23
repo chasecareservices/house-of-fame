@@ -20,21 +20,21 @@ export function SiteHeader({ pathname = null }: { pathname?: string | null }) {
     pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-40 bg-brand text-white shadow-sm">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-brand text-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5 font-display text-xl font-semibold tracking-wide">
+        <Link href="/" className="flex items-center gap-3 font-display text-xl font-medium">
           <Image src="/brand/hof-mark.png" alt="" width={273} height={282} priority className="h-10 w-auto" />
           {site.name}
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-6 text-sm font-medium">
+          <ul className="flex gap-7 text-[0.7rem] font-medium tracking-[0.22em] uppercase">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="transition-colors hover:text-accent aria-[current=page]:text-accent"
+                  className="border-b border-transparent pb-1 transition-colors hover:border-white/60 aria-[current=page]:border-accent aria-[current=page]:text-accent"
                 >
                   {item.label}
                 </Link>
@@ -62,14 +62,14 @@ export function SiteHeader({ pathname = null }: { pathname?: string | null }) {
 
       {open && (
         <nav id="mobile-menu" aria-label="Main" className="border-t border-white/15 md:hidden">
-          <ul className="flex flex-col px-4 py-2">
+          <ul className="flex flex-col px-4 py-4">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="block py-3 font-medium aria-[current=page]:text-accent"
+                  className="block py-3 font-display text-2xl aria-[current=page]:text-accent"
                 >
                   {item.label}
                 </Link>

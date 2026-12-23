@@ -26,7 +26,7 @@ export function ShopFilters({
 
   return (
     <Form action="/shop" scroll={false} className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-      <h2 className="font-display text-xl font-bold">Filter</h2>
+      <h2 className="font-display text-xl font-medium">Filter</h2>
       <label className="block text-sm font-medium">
         Category
         <select name="category" defaultValue={current.category} onChange={submit} className={selectClass}>
@@ -80,7 +80,7 @@ export function ShopFilters({
         </select>
       </label>
       <noscript>
-        <button type="submit" className="rounded-full bg-foreground px-5 py-2 text-sm font-semibold text-background">
+        <button type="submit" className="bg-foreground px-5 py-2 text-sm font-semibold text-background">
           Apply
         </button>
       </noscript>

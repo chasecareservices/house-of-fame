@@ -39,7 +39,7 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" | "
           required
           placeholder="Your email address"
           autoComplete="email"
-          className={`min-w-0 flex-1 rounded-full border px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent ${
+          className={`min-w-0 flex-1 border px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent ${
             dark
               ? "border-white/20 bg-white/10 text-background placeholder:text-background/60"
               : "border-border bg-white"
@@ -48,7 +48,7 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" | "
         <button
           type="submit"
           disabled={pending}
-          className={`shrink-0 rounded-full px-6 py-3 text-sm font-semibold hover:opacity-90 disabled:opacity-50 ${
+          className={`shrink-0 px-6 py-3 text-sm font-semibold hover:opacity-90 disabled:opacity-50 ${
             tone === "light" ? "bg-brand text-brand-foreground" : "bg-accent text-foreground"
           }`}
         >

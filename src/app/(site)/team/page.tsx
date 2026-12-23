@@ -28,11 +28,11 @@ export default async function TeamPage() {
             className="object-cover object-[center_35%]"
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-20 text-white sm:p-8">
-            <p className="mt-2 font-display text-2xl font-bold sm:text-3xl">Talents · Content · Events · Media</p>
+            <p className="mt-2 font-display text-2xl font-medium sm:text-3xl">Talents · Content · Events · Media</p>
           </figcaption>
         </figure>
       </section>
-      <Section eyebrow="Our team" title="Meet the team">
+      <Section title="Meet the team">
         {team.length === 0 ? (
           <EmptyNote>Team profiles are coming soon.</EmptyNote>
         ) : (
@@ -61,7 +61,7 @@ export default async function TeamPage() {
                       </div>
                     )}
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-bold">{m.name}</h3>
+                  <h3 className="mt-4 font-display text-xl font-medium">{m.name}</h3>
                   {m.role && <p className="text-sm font-semibold text-brand">{m.role}</p>}
                   {m.bio && <p className="mt-2 whitespace-pre-line text-muted">{m.bio}</p>}
                   {links.length > 0 && (

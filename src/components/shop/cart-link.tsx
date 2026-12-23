@@ -16,7 +16,7 @@ export function CartLink() {
         <path d="M9 7V6a3 3 0 0 1 6 0v1" />
       </svg>
       {count > 0 && (
-        <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs font-bold text-foreground">
+        <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center bg-accent px-1 text-xs font-bold text-foreground">
           {count}
         </span>
       )}

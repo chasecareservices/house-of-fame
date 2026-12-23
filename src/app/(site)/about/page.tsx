@@ -28,20 +28,17 @@ export default async function AboutPage() {
 
       <Section title="Our story">
         <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
-          <div className="max-w-none space-y-4 text-lg whitespace-pre-line text-muted">
+          <div className="max-w-none space-y-4 text-xl leading-relaxed whitespace-pre-line">
             {s.about_story || "Our story is coming soon."}
           </div>
           <div className="space-y-6">
             {s.mission && <Statement title="Mission" text={s.mission} />}
             {s.vision && <Statement title="Vision" text={s.vision} />}
-            <div className="rounded-xl border border-border bg-white p-6">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-brand">Notable clients</h3>
-              <ul className="mt-3 space-y-2">
+            <div>
+              <h3 className="text-xs tracking-[0.25em] text-muted uppercase">Notable clients</h3>
+              <ul className="mt-3 border-t border-foreground/15">
                 {clients.map((c) => (
-                  <li key={c} className="flex gap-2">
-                    <span aria-hidden="true" className="text-accent">
-                      ●
-                    </span>
+                  <li key={c} className="border-b border-foreground/15 py-3 font-display text-lg">
                     {c}
                   </li>
                 ))}
@@ -51,36 +48,36 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      <Section id="work" eyebrow="Portfolio" title="Our work" className="pt-0">
+      <Section id="work" title="Our work" className="pt-0">
         <div className="space-y-12">
           {work.map((g) => (
             <div key={g.client}>
-              <h3 className="mb-4 font-display text-xl font-semibold">{g.client}</h3>
+              <h3 className="mb-5 text-xs tracking-[0.25em] uppercase">{g.client}</h3>
               <Gallery photos={g.photos} aspect="aspect-[4/5]" columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" />
             </div>
           ))}
         </div>
       </Section>
 
-      <Section id="footprints" eyebrow="What we do" title="Our footprints" className="pt-0">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <Section id="footprints" title="Our footprints" className="pt-0">
+        <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {brands.map((b) => (
             <BrandCard key={b.name} item={b} />
           ))}
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-2">
+        <div className="mt-20 grid gap-12 lg:grid-cols-2">
           <div>
-            <h3 className="font-display text-2xl font-semibold">Honours</h3>
-            <div className="mt-4 space-y-4">
+            <h3 className="text-xs tracking-[0.25em] text-muted uppercase">Honours</h3>
+            <div className="mt-4">
               {honours.map((h) => (
                 <TextCard key={h.name} item={h} />
               ))}
             </div>
           </div>
           <div>
-            <h3 className="font-display text-2xl font-semibold">TV & online shows</h3>
-            <div className="mt-4 space-y-4">
+            <h3 className="text-xs tracking-[0.25em] text-muted uppercase">TV & online shows</h3>
+            <div className="mt-4">
               {shows.map((h) => (
                 <TextCard key={h.name} item={h} />
               ))}
@@ -90,9 +87,9 @@ export default async function AboutPage() {
       </Section>
 
       <section id="contact" className="scroll-mt-20 bg-surface">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl gap-16 px-4 py-20 sm:px-6 lg:grid-cols-2">
           <div>
-            <h2 className="font-display text-3xl font-bold sm:text-4xl">Get in touch</h2>
+            <h2 className="font-display text-4xl font-medium sm:text-6xl">Get in touch</h2>
             <dl className="mt-6 space-y-4">
               {s.address && (
                 <Contact label="Visit us" value={<span className="whitespace-pre-line">{s.address}</span>} />
@@ -147,28 +144,31 @@ export default async function AboutPage() {
               </div>
             )}
           </div>
-          <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
-            <h3 className="mb-4 font-display text-2xl font-bold">Send us a message</h3>
+          <div>
+            <h3 className="mb-6 text-xs tracking-[0.25em] text-muted uppercase">Send us a message</h3>
             <ContactForm />
           </div>
         </div>
       </section>
 
-      <Section id="delivery" title="Delivery & returns">
-        <div className="grid gap-10 md:grid-cols-2">
-          <Policy title="Delivery" text={s.delivery_policy} />
-          <Policy title="Returns & exchanges" text={s.returns_policy} />
-        </div>
-      </Section>
+      {/* Shown once delivery or returns text is added in Admin -> Settings. */}
+      {(s.delivery_policy || s.returns_policy) && (
+        <Section id="delivery" title="Delivery & returns">
+          <div className="grid gap-10 md:grid-cols-2">
+            {s.delivery_policy && <Policy title="Delivery" text={s.delivery_policy} />}
+            {s.returns_policy && <Policy title="Returns & exchanges" text={s.returns_policy} />}
+          </div>
+        </Section>
+      )}
     </>
   );
 }
 
 function Statement({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-xl border-l-4 border-brand bg-surface p-5">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">{title}</p>
-      <p className="mt-2 whitespace-pre-line">{text}</p>
+    <div className="border-t border-foreground/15 pt-4">
+      <p className="text-xs tracking-[0.25em] text-muted uppercase">{title}</p>
+      <p className="mt-2 font-display text-lg whitespace-pre-line">{text}</p>
     </div>
   );
 }
@@ -176,7 +176,7 @@ function Statement({ title, text }: { title: string; text: string }) {
 function Contact({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{label}</dt>
+      <dt className="text-xs tracking-[0.25em] text-muted uppercase">{label}</dt>
       <dd className="mt-1 text-lg">{value}</dd>
     </div>
   );
@@ -185,9 +185,9 @@ function Contact({ label, value }: { label: string; value: React.ReactNode }) {
 function Policy({ title, text }: { title: string; text: string }) {
   return (
     <div>
-      <h3 className="font-display text-xl font-bold">{title}</h3>
+      <h3 className="font-display text-xl font-medium">{title}</h3>
       <p className="mt-3 whitespace-pre-line text-muted">
-        {text || "Details coming soon. Please contact us with any questions."}
+        {text}
       </p>
     </div>
   );

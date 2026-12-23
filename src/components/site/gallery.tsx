@@ -39,7 +39,7 @@ export function Gallery({
 
   return (
     <>
-      <ul className={`grid gap-3 sm:gap-4 ${columns}`}>
+      <ul className={`grid gap-1.5 sm:gap-2 ${columns}`}>
         {photos.map((p, i) => (
           <li key={p.url}>
             <button
@@ -53,7 +53,7 @@ export function Gallery({
                 alt={p.alt}
                 fill
                 sizes="(min-width: 640px) 33vw, 50vw"
-                className="object-cover transition duration-500 group-hover:scale-105"
+                className="object-cover transition duration-700 group-hover:scale-[1.03]"
               />
             </button>
           </li>
@@ -71,7 +71,7 @@ export function Gallery({
           <div className="relative h-full w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
             <Image src={photos[open].url} alt={photos[open].alt} fill sizes="100vw" className="object-contain" />
           </div>
-          <button type="button" onClick={close} className="absolute top-4 right-4 rounded-full bg-white/10 px-4 py-2 text-white hover:bg-white/20">
+          <button type="button" onClick={close} className="absolute top-4 right-4 bg-white/10 px-4 py-2 text-white hover:bg-white/20">
             Close
           </button>
           {photos.length > 1 && (
@@ -83,7 +83,7 @@ export function Gallery({
                   e.stopPropagation();
                   step(-1);
                 }}
-                className="absolute left-2 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 sm:left-6"
+                className="absolute left-2 bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 sm:left-6"
               >
                 ‹
               </button>
@@ -94,7 +94,7 @@ export function Gallery({
                   e.stopPropagation();
                   step(1);
                 }}
-                className="absolute right-2 rounded-full bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 sm:right-6"
+                className="absolute right-2 bg-white/10 px-4 py-3 text-2xl text-white hover:bg-white/20 sm:right-6"
               >
                 ›
               </button>

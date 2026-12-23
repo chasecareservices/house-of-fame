@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import { isIndexable, site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const body = Inter({ variable: "--font-body", subsets: ["latin"] });
-// Outfit is close to the geometric lettering of the House of Fame logo.
-const display = Outfit({ variable: "--font-display", subsets: ["latin"] });
+// Jost: a Futura-style sans, like the lettering on the logo and the Fame Models cards.
+const body = Jost({ variable: "--font-body", subsets: ["latin"] });
+// Bodoni Moda: a high-contrast fashion serif for headings.
+const display = Bodoni_Moda({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

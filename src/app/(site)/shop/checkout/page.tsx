@@ -9,7 +9,7 @@ export default async function CheckoutPage() {
   const zones = (await getShippingZones()).filter((z) => z.is_active);
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <h1 className="font-display text-4xl font-bold">Checkout</h1>
+      <h1 className="font-display text-4xl font-medium">Checkout</h1>
       <div className="mt-8">
         <CheckoutForm zones={zones} paymentsReady={paystackConfigured()} />
       </div>

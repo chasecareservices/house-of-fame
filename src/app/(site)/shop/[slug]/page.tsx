@@ -80,7 +80,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/shop/[slug]">, "param
             {product.categories.name}
           </Link>
         )}
-        <h1 className="mt-2 font-display text-4xl font-bold">{product.name}</h1>
+        <h1 className="mt-2 font-display text-4xl font-medium">{product.name}</h1>
         <AddToCart
           product={{
             slug: product.slug,
@@ -103,10 +103,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/shop/[slug]">, "param
           </div>
         )}
         <div className="mt-6 border-t border-border pt-6 text-sm text-muted">
-          <p>Delivery in Accra, across Ghana and internationally. Pay by card or Mobile Money.</p>
-          <Link href="/about#delivery" className="mt-1 inline-block font-semibold text-brand hover:underline">
-            Delivery & returns →
-          </Link>
+          <p>Pay by card or Mobile Money.</p>
         </div>
       </div>
     </div>

@@ -55,19 +55,19 @@ export function HeroSlideshow({ slides, className = "" }: { slides: Slide[]; cla
             alt={s.alt}
             fill
             priority={i === 0}
-            sizes="(min-width: 1024px) 40vw, 100vw"
+            sizes="100vw"
             className={`object-cover object-top ${i === index && !reduced ? "animate-kenburns" : ""}`}
           />
         </div>
       ))}
 
-      {/* Caption and controls (frame view only; on phones the text sits on top) */}
-      <div className="absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-black/75 to-transparent p-5 pt-16 lg:block">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent" aria-live="polite">
-          {slides[index].caption}
-        </p>
-        <div className="mt-3 flex items-center gap-3">
-          <div className="flex flex-1 gap-1.5">
+      {/* Caption, counter and controls */}
+      <div className="absolute right-4 bottom-6 left-4 z-10 flex items-end justify-end gap-6 text-white sm:right-8 sm:bottom-10 sm:left-auto">
+        <div className="hidden text-right sm:block">
+          <p className="text-[0.65rem] tracking-[0.3em] uppercase opacity-80" aria-live="polite">
+            {slides[index].caption}
+          </p>
+          <div className="mt-3 flex w-56 gap-1">
             {slides.map((s, i) => (
               <button
                 key={s.url}
@@ -75,11 +75,11 @@ export function HeroSlideshow({ slides, className = "" }: { slides: Slide[]; cla
                 onClick={() => go(i)}
                 aria-label={`Show slide ${i + 1}: ${s.caption}`}
                 aria-current={i === index}
-                className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/30"
+                className="relative h-px flex-1 bg-white/35 py-2 bg-clip-content"
               >
                 <span
                   key={i === index ? `on-${index}` : "off"}
-                  className={`absolute inset-y-0 left-0 rounded-full bg-accent ${
+                  className={`absolute top-2 left-0 h-px bg-white ${
                     i < index ? "w-full" : i === index ? (paused || reduced ? "w-full" : "animate-progress") : "w-0"
                   }`}
                   style={i === index ? { animationDuration: `${INTERVAL}ms` } : undefined}
@@ -87,24 +87,27 @@ export function HeroSlideshow({ slides, className = "" }: { slides: Slide[]; cla
               </button>
             ))}
           </div>
-          <div className="flex gap-1">
-            <button
-              type="button"
-              onClick={() => go(index - 1)}
-              aria-label="Previous slide"
-              className="grid size-8 place-items-center rounded-full bg-white/15 text-white transition hover:bg-accent hover:text-foreground"
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              onClick={() => go(index + 1)}
-              aria-label="Next slide"
-              className="grid size-8 place-items-center rounded-full bg-white/15 text-white transition hover:bg-accent hover:text-foreground"
-            >
-              ›
-            </button>
-          </div>
+        </div>
+        <p className="font-display text-sm tabular-nums">
+          {String(index + 1).padStart(2, "0")} <span className="opacity-60">/ {String(slides.length).padStart(2, "0")}</span>
+        </p>
+        <div className="flex gap-px">
+          <button
+            type="button"
+            onClick={() => go(index - 1)}
+            aria-label="Previous slide"
+            className="grid size-10 place-items-center border border-white/40 text-lg transition hover:bg-white hover:text-foreground"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={() => go(index + 1)}
+            aria-label="Next slide"
+            className="grid size-10 place-items-center border border-white/40 text-lg transition hover:bg-white hover:text-foreground"
+          >
+            ›
+          </button>
         </div>
       </div>
     </div>

@@ -69,7 +69,7 @@ async function Result({ searchParams }: Pick<PageProps<"/shop/checkout/success">
           ? "Your payment didn't go through, so you have not been charged for this order. Your cart has been kept — you can try again."
           : "We haven't received confirmation of your payment yet. If you approved a Mobile Money prompt, refresh this page in a minute."}
         <span className="mt-6 flex justify-center gap-4">
-          <Link href="/shop/checkout" className="rounded-full bg-brand px-6 py-3 font-semibold text-brand-foreground">
+          <Link href="/shop/checkout" className="bg-foreground px-10 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase hover:bg-brand">
             Back to checkout
           </Link>
         </span>
@@ -86,7 +86,7 @@ async function Result({ searchParams }: Pick<PageProps<"/shop/checkout/success">
         <strong>{order.customer_email}</strong>, and we&apos;ll be in touch about delivery.
         <span className="mt-4 block text-sm">Order reference: {order.reference}</span>
         <span className="mt-6 block">
-          <Link href="/shop" className="rounded-full bg-brand px-6 py-3 font-semibold text-brand-foreground">
+          <Link href="/shop" className="bg-foreground px-10 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase hover:bg-brand">
             Continue shopping
           </Link>
         </span>
@@ -98,7 +98,7 @@ async function Result({ searchParams }: Pick<PageProps<"/shop/checkout/success">
 function Message({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h1 className="font-display text-4xl font-bold">{title}</h1>
+      <h1 className="font-display text-4xl font-medium">{title}</h1>
       <p className="mt-4 text-lg text-muted">{children}</p>
     </div>
   );

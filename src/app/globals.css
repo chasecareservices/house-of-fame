@@ -5,11 +5,11 @@
  * Change them here and the whole site follows.
  */
 :root {
-  --background: #f8f7f4; /* soft off-white */
+  --background: #fbfaf7; /* warm paper white */
   --foreground: #1d2236; /* deep navy ink */
   --muted: #5d6275;
-  --surface: #eef0f5; /* light navy tint */
-  --border: #dcdfe8;
+  --surface: #f1efea; /* warm light grey */
+  --border: #e2dfd8;
   --brand: #404b69; /* logo navy */
   --brand-foreground: #ffffff;
   --accent: #e8b543; /* logo gold */
@@ -28,6 +28,19 @@
   --color-accent-light: var(--accent-light);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
+}
+
+/*
+ * Editorial look: square corners on photos, cards, buttons and fields
+ * (rounded-full is kept for dots and round icon buttons).
+ */
+@theme {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
 }
 
 body {

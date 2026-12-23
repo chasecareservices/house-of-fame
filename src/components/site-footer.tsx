@@ -32,7 +32,7 @@ export async function SiteFooter() {
         </div>
 
         <nav aria-label="Footer">
-          <ul className="grid grid-cols-2 gap-2 text-sm">
+          <ul className="grid grid-cols-2 gap-3 text-[0.7rem] tracking-[0.22em] uppercase">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="opacity-80 hover:text-accent hover:opacity-100">
@@ -44,12 +44,12 @@ export async function SiteFooter() {
         </nav>
 
         <div className="space-y-4">
-          <p className="font-semibold">Get the latest drops and show dates</p>
+          <p className="font-display text-xl">Get the latest drops and show dates</p>
           <NewsletterForm tone="dark" />
           <SocialLinks settings={settings} className="text-background/80 hover:text-accent" />
         </div>
       </div>
-      <p className="border-t border-white/10 py-4 text-center text-xs opacity-60">
+      <p className="border-t border-white/10 py-5 text-center text-[0.65rem] tracking-[0.2em] uppercase opacity-60">
         © {site.name}. All rights reserved.
       </p>
     </footer>

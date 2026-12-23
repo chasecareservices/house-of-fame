@@ -29,7 +29,7 @@ export function CheckoutForm({ zones, paymentsReady }: { zones: ShippingZone[]; 
     return (
       <div className="py-16 text-center">
         <p className="text-lg text-muted">Your cart is empty.</p>
-        <Link href="/shop" className="mt-6 inline-block rounded-full bg-brand px-8 py-3 font-semibold text-brand-foreground">
+        <Link href="/shop" className="mt-6 inline-block bg-foreground px-10 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase hover:bg-brand">
           Continue shopping
         </Link>
       </div>
@@ -49,7 +49,7 @@ export function CheckoutForm({ zones, paymentsReady }: { zones: ShippingZone[]; 
       <div className="space-y-8">
         <Notes notes={notes} />
         <fieldset className="space-y-4">
-          <legend className="font-display text-2xl font-bold">Your details</legend>
+          <legend className="font-display text-2xl font-medium">Your details</legend>
           <Input label="Full name" name="customer_name" autoComplete="name" required />
           <div className="grid gap-4 sm:grid-cols-2">
             <Input label="Email" name="customer_email" type="email" autoComplete="email" required />
@@ -58,7 +58,7 @@ export function CheckoutForm({ zones, paymentsReady }: { zones: ShippingZone[]; 
         </fieldset>
 
         <fieldset className="space-y-4">
-          <legend className="font-display text-2xl font-bold">Delivery</legend>
+          <legend className="font-display text-2xl font-medium">Delivery</legend>
           <SelectInput
             label="Delivery option"
             name="zone_id"
@@ -87,7 +87,7 @@ export function CheckoutForm({ zones, paymentsReady }: { zones: ShippingZone[]; 
       </div>
 
       <aside className="h-fit space-y-4 rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-2xl font-bold">Order summary</h2>
+        <h2 className="font-display text-2xl font-medium">Order summary</h2>
         <ul className="space-y-3 text-sm">
           {items.map((i) => (
             <li key={i.variantId} className="flex justify-between gap-4">
@@ -126,7 +126,7 @@ export function CheckoutForm({ zones, paymentsReady }: { zones: ShippingZone[]; 
         <button
           type="submit"
           disabled={pending || leaving || checking || !paymentsReady}
-          className="w-full rounded-full bg-brand px-8 py-3 font-semibold text-brand-foreground transition hover:opacity-90 disabled:opacity-50"
+          className="w-full bg-foreground px-10 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase hover:bg-brand transition hover:opacity-90 disabled:opacity-50"
         >
           {leaving ? "Taking you to payment…" : pending ? "Placing order…" : "Pay now"}
         </button>

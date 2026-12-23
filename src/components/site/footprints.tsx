@@ -3,7 +3,7 @@ import type { Footprint } from "@/lib/footprints";
 
 export function BrandCard({ item }: { item: Footprint }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-white">
+    <article className="flex flex-col">
       {item.logo && (
         <div className="relative aspect-[2/1]" style={{ background: item.logo.background }}>
           <Image
@@ -15,7 +15,7 @@ export function BrandCard({ item }: { item: Footprint }) {
           />
         </div>
       )}
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col pt-5">
         <FootprintText item={item} />
       </div>
     </article>
@@ -24,7 +24,7 @@ export function BrandCard({ item }: { item: Footprint }) {
 
 export function TextCard({ item }: { item: Footprint }) {
   return (
-    <article className="rounded-2xl border border-border bg-white p-6">
+    <article className="border-t border-foreground/15 py-6">
       <FootprintText item={item} />
     </article>
   );
@@ -34,9 +34,9 @@ function FootprintText({ item }: { item: Footprint }) {
   return (
     <>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-display text-xl font-semibold">{item.name}</h3>
+        <h3 className="font-display text-2xl font-medium">{item.name}</h3>
         {item.since && (
-          <span className="rounded-full bg-surface px-3 py-0.5 text-xs font-semibold text-brand">Since {item.since}</span>
+          <span className="bg-surface px-3 py-0.5 text-xs font-semibold text-brand">Since {item.since}</span>
         )}
       </div>
       <div className="mt-3 space-y-3 text-muted">
@@ -45,10 +45,10 @@ function FootprintText({ item }: { item: Footprint }) {
         ))}
       </div>
       {item.handles && (
-        <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-sm font-semibold">
+        <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-xs tracking-wider">
           {item.handles.map((h) => (
             <li key={h.url}>
-              <a href={h.url} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">
+              <a href={h.url} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
                 {h.label}
               </a>
             </li>

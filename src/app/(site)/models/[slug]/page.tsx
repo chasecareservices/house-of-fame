@@ -57,7 +57,7 @@ async function ModelProfile({ params }: Pick<PageProps<"/models/[slug]">, "param
       {/* Name and details beside the first photo */}
       <div className="mt-8 grid items-center gap-10 md:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div className="order-2 text-center md:order-1">
-          <h1 className="font-display text-4xl font-bold tracking-[0.15em] text-brand uppercase sm:text-5xl">
+          <h1 className="font-display text-4xl font-medium tracking-[0.15em] text-brand uppercase sm:text-5xl">
             {model.name}
           </h1>
           {stats.length > 0 && (
@@ -76,7 +76,7 @@ async function ModelProfile({ params }: Pick<PageProps<"/models/[slug]">, "param
           {model.bio && <p className="mx-auto mt-6 max-w-sm whitespace-pre-line text-muted">{model.bio}</p>}
           <a
             href="#book"
-            className="mt-10 inline-block rounded-full bg-foreground px-8 py-3 font-semibold text-background transition hover:bg-brand"
+            className="mt-10 inline-block bg-foreground px-10 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase transition hover:bg-brand"
           >
             Book {model.name.split(" ")[0]}
           </a>
@@ -118,7 +118,7 @@ async function ModelProfile({ params }: Pick<PageProps<"/models/[slug]">, "param
 
       <section id="book" className="mt-20 scroll-mt-24 border-t border-border pt-12">
         <div className="max-w-3xl">
-          <h2 className="font-display text-3xl font-bold">Book {model.name.split(" ")[0]}</h2>
+          <h2 className="font-display text-3xl font-medium">Book {model.name.split(" ")[0]}</h2>
           <div className="mt-6">
             <BookingForm models={models.map((m) => ({ id: m.id, name: m.name }))} selectedModelId={model.id} />
           </div>

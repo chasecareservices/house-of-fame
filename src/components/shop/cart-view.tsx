@@ -18,7 +18,7 @@ export function CartView() {
         <p className="text-lg text-muted">Your cart is empty.</p>
         <Link
           href="/shop"
-          className="mt-6 inline-block rounded-full bg-brand px-8 py-3 font-semibold text-brand-foreground hover:opacity-90"
+          className="mt-6 inline-block bg-foreground px-10 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase hover:bg-brand hover:opacity-90"
         >
           Continue shopping
         </Link>
@@ -47,7 +47,7 @@ export function CartView() {
                   <p className="font-semibold">{formatCedis(item.price * item.quantity)}</p>
                 </div>
                 <div className="mt-auto flex items-center gap-4 pt-3">
-                  <div className="flex items-center rounded-full border border-border">
+                  <div className="flex items-center border border-border">
                     <button
                       type="button"
                       aria-label={`Fewer ${item.name}`}
@@ -94,7 +94,7 @@ export function CartView() {
         <Link
           href="/shop/checkout"
           aria-disabled={checking}
-          className="mt-6 block rounded-full bg-brand px-8 py-3 text-center font-semibold text-brand-foreground hover:opacity-90"
+          className="mt-6 block bg-brand px-8 py-3 text-center font-semibold text-brand-foreground hover:opacity-90"
         >
           Checkout
         </Link>

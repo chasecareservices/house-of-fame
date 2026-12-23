@@ -31,11 +31,11 @@ export default async function ModelsPage() {
         </Section>
       )}
 
-      <Section id="board" eyebrow="Fame Models" title="The board" className="pb-4">
+      <Section id="board" title="The board" className="pb-4">
         <Gallery photos={fameModels} aspect="aspect-[4/5]" columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" />
       </Section>
 
-      <Section id="book" eyebrow="Work with us" title="Book a model">
+      <Section id="book" title="Book a model">
         <div className="max-w-3xl">
           <p className="mb-6 text-muted">
             Tell us about your show, shoot or event and we&apos;ll get back to you to confirm availability and rates.

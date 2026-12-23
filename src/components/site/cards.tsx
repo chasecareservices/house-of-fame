@@ -30,7 +30,7 @@ export function ModelCard({ model }: { model: ModelWithImages }) {
           <PhotoPlaceholder label={model.name} />
         )}
       </div>
-      <p className="mt-3 text-center font-display text-lg font-bold tracking-[0.15em] uppercase group-hover:text-brand">
+      <p className="mt-3 text-center font-display text-lg font-medium tracking-[0.15em] uppercase group-hover:text-brand">
         {model.name}
       </p>
       {(model.age || model.height) && (
@@ -59,7 +59,7 @@ export function EventCard({ event }: { event: Event | EventWithMedia }) {
       </div>
       <div className="p-5">
         <p className="text-sm font-semibold text-brand">{formatDate(event.starts_at, true)}</p>
-        <p className="mt-1 font-display text-xl font-bold">{event.title}</p>
+        <p className="mt-1 font-display text-xl font-medium">{event.title}</p>
         {event.venue && <p className="mt-1 text-sm text-muted">{event.venue}</p>}
       </div>
     </Link>

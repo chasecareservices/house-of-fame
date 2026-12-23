@@ -82,7 +82,7 @@ async function EventDetails({ params }: Pick<PageProps<"/events/[slug]">, "param
             ← All shows & events
           </Link>
           <p className="mt-6 font-semibold text-accent">{formatDate(event.starts_at, true)}</p>
-          <h1 className="mt-2 max-w-3xl font-display text-4xl font-bold sm:text-6xl">{event.title}</h1>
+          <h1 className="mt-2 max-w-3xl font-display text-4xl font-medium sm:text-6xl">{event.title}</h1>
           {event.venue && <p className="mt-3 text-lg opacity-90">{event.venue}</p>}
         </div>
       </section>
@@ -92,7 +92,7 @@ async function EventDetails({ params }: Pick<PageProps<"/events/[slug]">, "param
 
         {videos.length > 0 && (
           <section>
-            <h2 className="mb-6 font-display text-3xl font-bold">Videos</h2>
+            <h2 className="mb-6 font-display text-3xl font-medium">Videos</h2>
             <div className="grid gap-6 md:grid-cols-2">
               {videos.map((v) => (
                 <figure key={v.id}>
@@ -115,7 +115,7 @@ async function EventDetails({ params }: Pick<PageProps<"/events/[slug]">, "param
 
         {photos.length > 0 && (
           <section>
-            <h2 className="mb-6 font-display text-3xl font-bold">Gallery</h2>
+            <h2 className="mb-6 font-display text-3xl font-medium">Gallery</h2>
             <Gallery photos={photos} columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" />
           </section>
         )}
