@@ -17,21 +17,25 @@ export function ModelCard({ model }: { model: ModelWithImages }) {
   const url = publicUrl("models", model.model_images[0]?.storage_path);
   return (
     <Link href={`/models/${model.slug}`} className="group block">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-surface">
+      <div className="relative aspect-[5/7] overflow-hidden bg-surface">
         {url ? (
           <Image
             src={url}
             alt={model.name}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover object-top transition duration-500 group-hover:scale-105"
           />
         ) : (
           <PhotoPlaceholder label={model.name} />
         )}
       </div>
-      <p className="mt-3 font-display text-lg font-bold group-hover:text-brand">{model.name}</p>
-      {model.height && <p className="text-sm text-muted">{model.height}</p>}
+      <p className="mt-3 text-center font-display text-lg font-bold tracking-[0.15em] uppercase group-hover:text-brand">
+        {model.name}
+      </p>
+      {(model.age || model.height) && (
+        <p className="text-center text-sm text-muted">{[model.age, model.height].filter(Boolean).join(" | ")}</p>
+      )}
     </Link>
   );
 }

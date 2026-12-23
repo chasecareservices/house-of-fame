@@ -93,7 +93,9 @@ export type Model = {
   id: string;
   name: string;
   slug: string;
+  age: string;
   height: string;
+  categories: string;
   bust: string;
   waist: string;
   hips: string;

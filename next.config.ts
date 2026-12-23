@@ -40,6 +40,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // The Fame Models profiles were briefly published as "Fame Model 1-4".
+  async redirects() {
+    return [
+      { source: "/models/fame-model-1", destination: "/models/desmond", permanent: true },
+      { source: "/models/fame-model-2", destination: "/models/fynn", permanent: true },
+      { source: "/models/fame-model-3", destination: "/models/michael", permanent: true },
+      { source: "/models/fame-model-4", destination: "/models/richmond", permanent: true },
+    ];
+  },
   poweredByHeader: false,
   turbopack: {
     rules: {

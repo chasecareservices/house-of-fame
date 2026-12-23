@@ -19,7 +19,9 @@ import { tags } from "@/lib/cache-tags";
 function readModel(formData: FormData) {
   return {
     name: text(formData, "name"),
+    age: text(formData, "age"),
     height: text(formData, "height"),
+    categories: text(formData, "categories"),
     bust: text(formData, "bust"),
     waist: text(formData, "waist"),
     hips: text(formData, "hips"),
