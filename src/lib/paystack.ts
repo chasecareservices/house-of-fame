@@ -72,8 +72,9 @@ export async function verifyTransaction(reference: string): Promise<PaystackTran
 
 /** Checks the x-paystack-signature header (HMAC-SHA512 of the raw body). */
 export function validSignature(rawBody: string, signature: string | null): boolean {
-  if (!signature) return false;
-  const expected = createHmac("sha512", secretKey()).update(rawBody).digest("hex");
+  const key = process.env.PAYSTACK_SECRET_KEY;
+  if (!signature || !key) return false;
+  const expected = createHmac("sha512", key).update(rawBody).digest("hex");
   const a = Buffer.from(expected, "utf8");
   const b = Buffer.from(signature, "utf8");
   return a.length === b.length && timingSafeEqual(a, b);

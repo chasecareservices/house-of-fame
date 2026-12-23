@@ -83,7 +83,7 @@ async function Result({ searchParams }: Pick<PageProps<"/shop/checkout/success">
       <ClearCart />
       <Message title="Thank you for your order!">
         We&apos;ve received your payment of {formatCedis(order.total)}. A confirmation has been sent to{" "}
-        <strong>{order.customer_email}</strong>, and we&apos;ll be in touch about delivery.
+        <strong>{maskEmail(order.customer_email)}</strong>, and we&apos;ll be in touch about delivery.
         <span className="mt-4 block text-sm">Order reference: {order.reference}</span>
         <span className="mt-6 block">
           <Link href="/shop" className="bg-foreground px-10 py-4 text-xs font-medium tracking-[0.2em] text-background uppercase hover:bg-brand">
@@ -102,4 +102,11 @@ function Message({ title, children }: { title: string; children: React.ReactNode
       <p className="mt-4 text-lg text-muted">{children}</p>
     </div>
   );
+}
+
+/** "kofi.mensah@gmail.com" -> "ko•••@gmail.com": enough to recognise, not to read off a shared link. */
+function maskEmail(email: string): string {
+  const [name, domain] = email.split("@");
+  if (!domain) return "your email";
+  return `${name.slice(0, 2)}•••@${domain}`;
 }
