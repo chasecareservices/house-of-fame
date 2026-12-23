@@ -9,7 +9,15 @@ import { publicUrl } from "@/lib/storage";
 
 export async function generateMetadata({ params }: PageProps<"/models/[slug]">): Promise<Metadata> {
   const model = await getModel((await params).slug);
-  return model ? { title: model.name, description: model.bio.slice(0, 160) || undefined } : {};
+  if (!model) return {};
+  const photo = model.model_images[0]?.storage_path;
+  return {
+    title: `${model.name} – Model in Accra`,
+    description:
+      model.bio.slice(0, 160) || `${model.name} is a model with House of Fame in Accra, Ghana. Send a booking request.`,
+    alternates: { canonical: `/models/${model.slug}` },
+    openGraph: photo ? { images: [publicUrl("models", photo) ?? ""] } : undefined,
+  };
 }
 
 export default function ModelPage({ params }: PageProps<"/models/[slug]">) {

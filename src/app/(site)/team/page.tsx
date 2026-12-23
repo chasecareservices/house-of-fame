@@ -7,7 +7,9 @@ import { publicUrl } from "@/lib/storage";
 
 export const metadata: Metadata = {
   title: "Team",
-  description: "The people behind the brand.",
+  description:
+    "Meet the House of Fame team in Accra: founder Nana Mensah, photographers, stylists, event hosts and production crew. Book them for your next job.",
+  alternates: { canonical: "/team" },
 };
 
 export default async function TeamPage() {
@@ -28,12 +30,8 @@ export default async function TeamPage() {
             className="object-cover object-[center_35%]"
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-20 text-white sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-              House of Fame
-            </p>
-            <p className="mt-2 font-display text-2xl font-bold sm:text-3xl">
-              Talents · Content · Events · Media
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">House of Fame</p>
+            <p className="mt-2 font-display text-2xl font-bold sm:text-3xl">Talents · Content · Events · Media</p>
           </figcaption>
         </figure>
       </section>
@@ -66,27 +64,14 @@ export default async function TeamPage() {
                       </div>
                     )}
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-bold">
-                    {m.name}
-                  </h3>
-                  {m.role && (
-                    <p className="text-sm font-semibold text-brand">{m.role}</p>
-                  )}
-                  {m.bio && (
-                    <p className="mt-2 whitespace-pre-line text-muted">
-                      {m.bio}
-                    </p>
-                  )}
+                  <h3 className="mt-4 font-display text-xl font-bold">{m.name}</h3>
+                  {m.role && <p className="text-sm font-semibold text-brand">{m.role}</p>}
+                  {m.bio && <p className="mt-2 whitespace-pre-line text-muted">{m.bio}</p>}
                   {links.length > 0 && (
                     <ul className="mt-3 flex gap-4 text-sm font-medium">
                       {links.map((l) => (
                         <li key={l.label}>
-                          <a
-                            href={l.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hover:text-brand"
-                          >
+                          <a href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
                             {l.label}
                           </a>
                         </li>

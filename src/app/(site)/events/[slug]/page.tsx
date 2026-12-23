@@ -7,11 +7,20 @@ import { Gallery } from "@/components/site/gallery";
 import { getEvent } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { videoEmbedUrl } from "@/lib/media";
+import { jsonLd, site, siteUrl } from "@/lib/site";
 import { publicUrl } from "@/lib/storage";
 
 export async function generateMetadata({ params }: PageProps<"/events/[slug]">): Promise<Metadata> {
   const event = await getEvent((await params).slug);
-  return event ? { title: event.title, description: event.description.slice(0, 160) || undefined } : {};
+  if (!event) return {};
+  const cover = publicUrl("events", event.cover_image_path);
+  return {
+    title: event.title,
+    description:
+      event.description.slice(0, 160) || `${event.title} by House of Fame${event.venue ? `, ${event.venue}` : ""}.`,
+    alternates: { canonical: `/events/${event.slug}` },
+    openGraph: cover ? { images: [cover] } : undefined,
+  };
 }
 
 export default function EventPage({ params }: PageProps<"/events/[slug]">) {
@@ -37,8 +46,31 @@ async function EventDetails({ params }: Pick<PageProps<"/events/[slug]">, "param
     return src ? [{ id: m.id, src, caption: m.caption }] : [];
   });
 
+  // Event details for Google (date, place, organiser).
+  const eventLd = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.title,
+    startDate: event.starts_at,
+    description: event.description || undefined,
+    image: [cover, ...photos.map((p) => p.url)].filter(Boolean),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: event.venue || "Accra",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Accra",
+        addressCountry: "GH",
+      },
+    },
+    organizer: { "@type": "Organization", name: site.name, url: siteUrl },
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(eventLd) }} />
       <section className="relative isolate bg-foreground text-background">
         {cover && (
           <>
@@ -57,9 +89,7 @@ async function EventDetails({ params }: Pick<PageProps<"/events/[slug]">, "param
       </section>
 
       <div className="mx-auto max-w-6xl space-y-14 px-4 py-14 sm:px-6">
-        {event.description && (
-          <p className="max-w-3xl whitespace-pre-line text-lg text-muted">{event.description}</p>
-        )}
+        {event.description && <p className="max-w-3xl whitespace-pre-line text-lg text-muted">{event.description}</p>}
 
         {videos.length > 0 && (
           <section>

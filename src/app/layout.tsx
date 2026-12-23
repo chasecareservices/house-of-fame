@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
-import { site } from "@/lib/site";
+import { isIndexable, site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const body = Inter({ variable: "--font-body", subsets: ["latin"] });
@@ -8,10 +8,18 @@ const body = Inter({ variable: "--font-body", subsets: ["latin"] });
 const display = Outfit({ variable: "--font-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: { default: site.name, template: `%s | ${site.name}` },
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${site.name} | Model & Talent Agency, Events and Fashion in Accra`,
+    template: `%s | ${site.name}`,
+  },
   description: site.description,
+  applicationName: site.name,
   openGraph: { siteName: site.name, locale: "en_GH", type: "website" },
+  twitter: { card: "summary_large_image" },
+  robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
+  // Optional: Search Console "HTML tag" verification (the DNS method needs no code).
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

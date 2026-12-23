@@ -6,7 +6,9 @@ import { getEvents } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Shows & Events",
-  description: "Upcoming runway shows and events, plus galleries from past shows.",
+  description:
+    "Fashion shows and events by House of Fame in Accra: Ghana Menswear Week, Mr. Model Africa and more. Upcoming dates and photo galleries.",
+  alternates: { canonical: "/events" },
 };
 
 export default async function EventsPage() {

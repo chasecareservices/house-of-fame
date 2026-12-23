@@ -9,7 +9,9 @@ import { compareSizes, priceRange } from "@/lib/shop";
 
 export const metadata: Metadata = {
   title: "Shop",
-  description: "Shop the collection online. Pay securely by card or Mobile Money.",
+  description:
+    "Shop House of Fame clothing, tote bags and Made in Ghana merch online. Delivery in Accra, across Ghana and abroad. Pay by card or Mobile Money.",
+  alternates: { canonical: "/shop" },
 };
 
 export default function ShopPage(props: PageProps<"/shop">) {
@@ -64,7 +66,9 @@ async function Catalogue({ searchParams }: Pick<PageProps<"/shop">, "searchParam
         </p>
         {shown.length === 0 ? (
           <EmptyNote>
-            {products.length === 0 ? "New products are coming soon." : "Nothing matches these filters. Try removing one."}
+            {products.length === 0
+              ? "New products are coming soon."
+              : "Nothing matches these filters. Try removing one."}
           </EmptyNote>
         ) : (
           <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3">

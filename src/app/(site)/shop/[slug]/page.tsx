@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { AddToCart } from "@/components/shop/add-to-cart";
 import { ProductPhotos } from "@/components/shop/product-photos";
 import { getShopProduct } from "@/lib/data";
-import { site } from "@/lib/site";
+import { jsonLd, site, siteUrl } from "@/lib/site";
 import { publicUrl } from "@/lib/storage";
 
 export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): Promise<Metadata> {
@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): P
   return {
     title: product.name,
     description: product.description.slice(0, 160) || undefined,
+    alternates: { canonical: `/shop/${product.slug}` },
     openGraph: image ? { images: [image] } : undefined,
   };
 }
@@ -43,8 +44,9 @@ async function ProductDetails({ params }: Pick<PageProps<"/shop/[slug]">, "param
   });
 
   // Structured data so search engines can show price and availability.
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
-  const jsonLd = {
+  // Left out until a price is set, as Google rejects products priced at 0.
+  const priced = product.product_variants.filter((v) => (v.price_override ?? product.price) > 0);
+  const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
@@ -52,23 +54,22 @@ async function ProductDetails({ params }: Pick<PageProps<"/shop/[slug]">, "param
     image: photos.map((p) => p.url),
     sku: product.slug,
     brand: { "@type": "Brand", name: site.name },
-    offers: product.product_variants.map((v) => ({
+    offers: priced.map((v) => ({
       "@type": "Offer",
       sku: v.sku || undefined,
       name: [v.size, v.colour].filter(Boolean).join(" / ") || product.name,
       price: ((v.price_override ?? product.price) / 100).toFixed(2),
       priceCurrency: "GHS",
       availability: v.stock_qty > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      url: `${base}/shop/${product.slug}`,
+      url: `${siteUrl}/shop/${product.slug}`,
     })),
   };
 
   return (
     <div className="mt-6 grid gap-10 md:grid-cols-2 lg:gap-16">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      {priced.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(productLd) }} />
+      )}
       <ProductPhotos photos={photos} name={product.name} />
       <div>
         {product.categories && (

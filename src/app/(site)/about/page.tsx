@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "About Us",
   description:
     "House of Fame is an Accra-based boutique agency for models, talent, events, fashion shows and TV and online content, since 2014.",
+  alternates: { canonical: "/about" },
 };
 
 export default async function AboutPage() {
@@ -40,7 +41,9 @@ export default async function AboutPage() {
               <ul className="mt-3 space-y-2">
                 {clients.map((c) => (
                   <li key={c} className="flex gap-2">
-                    <span aria-hidden="true" className="text-accent">●</span>
+                    <span aria-hidden="true" className="text-accent">
+                      ●
+                    </span>
                     {c}
                   </li>
                 ))}
@@ -94,7 +97,9 @@ export default async function AboutPage() {
           <div>
             <h2 className="font-display text-3xl font-bold sm:text-4xl">Get in touch</h2>
             <dl className="mt-6 space-y-4">
-              {s.address && <Contact label="Visit us" value={<span className="whitespace-pre-line">{s.address}</span>} />}
+              {s.address && (
+                <Contact label="Visit us" value={<span className="whitespace-pre-line">{s.address}</span>} />
+              )}
               {phones.length > 0 && (
                 <Contact
                   label="Call"
@@ -112,11 +117,22 @@ export default async function AboutPage() {
               {whatsapp && (
                 <Contact
                   label="WhatsApp"
-                  value={<a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-brand">Chat with us</a>}
+                  value={
+                    <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
+                      Chat with us
+                    </a>
+                  }
                 />
               )}
               {s.contact_email && (
-                <Contact label="Email" value={<a href={`mailto:${s.contact_email}`} className="hover:text-brand">{s.contact_email}</a>} />
+                <Contact
+                  label="Email"
+                  value={
+                    <a href={`mailto:${s.contact_email}`} className="hover:text-brand">
+                      {s.contact_email}
+                    </a>
+                  }
+                />
               )}
             </dl>
             <div className="mt-6">

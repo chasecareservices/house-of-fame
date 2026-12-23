@@ -9,7 +9,9 @@ import { fameModels } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Models",
-  description: "Meet our models and send a booking request.",
+  description:
+    "Book fashion, commercial and runway models in Accra, Ghana. Meet the Fame Models board and send a booking request to House of Fame.",
+  alternates: { canonical: "/models" },
 };
 
 export default async function ModelsPage() {
@@ -17,9 +19,7 @@ export default async function ModelsPage() {
 
   return (
     <>
-      <PageIntro title="Models">
-        Meet the faces of our brand. Available for runway, campaigns and shoots.
-      </PageIntro>
+      <PageIntro title="Models">Meet the faces of our brand. Available for runway, campaigns and shoots.</PageIntro>
 
       {models.length > 0 && (
         <Section title="Our models" className="pb-4">
@@ -33,28 +33,16 @@ export default async function ModelsPage() {
         </Section>
       )}
 
-      <Section
-        id="board"
-        eyebrow="Fame Models · Get discovered"
-        title="The board"
-        className="pb-4"
-      >
-        <Gallery
-          photos={fameModels}
-          aspect="aspect-[4/5]"
-          columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
-        />
+      <Section id="board" eyebrow="Fame Models · Get discovered" title="The board" className="pb-4">
+        <Gallery photos={fameModels} aspect="aspect-[4/5]" columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" />
       </Section>
 
       <Section id="book" eyebrow="Work with us" title="Book a model">
         <div className="max-w-3xl">
           <p className="mb-6 text-muted">
-            Tell us about your show, shoot or event and we&apos;ll get back to
-            you to confirm availability and rates.
+            Tell us about your show, shoot or event and we&apos;ll get back to you to confirm availability and rates.
           </p>
-          <BookingForm
-            models={models.map((m) => ({ id: m.id, name: m.name }))}
-          />
+          <BookingForm models={models.map((m) => ({ id: m.id, name: m.name }))} />
         </div>
       </Section>
     </>
