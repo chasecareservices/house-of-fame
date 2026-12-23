@@ -44,3 +44,25 @@ export const work: WorkGroup[] = [
 
 /** A mixed selection for the homepage. */
 export const workHighlights = [work[0].photos[0], work[2].photos[0], work[1].photos[0], work[0].photos[1], work[2].photos[3], work[0].photos[4]];
+
+/** Fame Models board shoot (public/fame-models): group shots first, then each model's set. */
+const fm = (file: string, alt: string) => ({ url: `/fame-models/${file}.webp`, alt });
+export const fameModels = [
+  fm("group-colour", "Four Fame Models in colourful studio looks"),
+  fm("group-denim", "Four Fame Models in black vests and denim"),
+  fm("group-seated", "Fame Models group shot, one seated"),
+  fm("a-yellow-shirt", "Model in a yellow shirt, tie and sunglasses"),
+  fm("a-smile", "Smiling headshot in a Fame Models vest"),
+  fm("a-polaroid", "Front polaroid in a Fame Models vest"),
+  fm("a-full", "Full-length polaroid in a Fame Models vest"),
+  fm("b-smile", "Smiling headshot in a Fame Models vest"),
+  fm("b-polaroid", "Front polaroid in a Fame Models vest and jeans"),
+  fm("b-full", "Full-length polaroid in a Fame Models vest and jeans"),
+  fm("b-knit-vest", "Model in a knit vest and wide tan trousers"),
+  fm("c-smile", "Smiling headshot in a Fame Models vest"),
+  fm("c-red-leather", "Model in a red leather jacket and sunglasses"),
+  fm("c-polaroid", "Front polaroid in a Fame Models vest"),
+  fm("c-full", "Full-length polaroid in a Fame Models vest"),
+  fm("d-smile", "Smiling headshot in a Fame Models vest"),
+  fm("d-orange", "Model in an orange tee and mustard trousers"),
+];
