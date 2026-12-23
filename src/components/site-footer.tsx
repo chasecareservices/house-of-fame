@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { SocialLinks } from "@/components/site/social-links";
 import { getSettings } from "@/lib/data";
+import { phoneNumbers } from "@/lib/media";
 import { navigation, site } from "@/lib/site";
 
 export async function SiteFooter() {
@@ -14,13 +15,13 @@ export async function SiteFooter() {
         <div className="space-y-3">
           <Image src="/brand/hof-logo.png" alt={site.name} width={576} height={425} className="h-28 w-auto" />
           <p className="text-sm whitespace-pre-line opacity-75">{settings.address || site.location}</p>
-          {settings.contact_phone && (
-            <p className="text-sm">
-              <a href={`tel:${settings.contact_phone}`} className="opacity-80 hover:text-accent">
-                {settings.contact_phone}
+          {phoneNumbers(settings.contact_phone).map((p) => (
+            <p key={p.href} className="text-sm">
+              <a href={p.href} className="opacity-80 hover:text-accent">
+                {p.label}
               </a>
             </p>
-          )}
+          ))}
           {settings.contact_email && (
             <p className="text-sm">
               <a href={`mailto:${settings.contact_email}`} className="opacity-80 hover:text-accent">

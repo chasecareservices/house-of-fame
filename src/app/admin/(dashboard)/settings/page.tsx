@@ -63,7 +63,7 @@ export default async function SettingsPage() {
             <legend className="mb-2 font-semibold">Contact</legend>
             <div className="grid gap-4 sm:grid-cols-3">
               <Field label="Email" name="contact_email" type="email" defaultValue={s.contact_email} />
-              <Field label="Phone" name="contact_phone" defaultValue={s.contact_phone} />
+              <Field label="Phone (separate several with /)" name="contact_phone" defaultValue={s.contact_phone} />
               <Field label="WhatsApp number" name="whatsapp_number" defaultValue={s.whatsapp_number} placeholder="233201234567" />
             </div>
             <TextArea label="Address" name="address" rows={2} defaultValue={s.address} />

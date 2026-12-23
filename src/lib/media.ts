@@ -25,3 +25,12 @@ export function whatsappLink(number: string): string | null {
   const digits = number.replace(/\D/g, "");
   return digits.length >= 9 ? `https://wa.me/${digits}` : null;
 }
+
+/** Splits the phone field ("+233… / +233…", commas or new lines) into numbers. */
+export function phoneNumbers(value: string): { label: string; href: string }[] {
+  return value
+    .split(/[\n,/]+/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((label) => ({ label, href: `tel:${label.replace(/[^\d+]/g, "")}` }));
+}

@@ -6,7 +6,7 @@ import { Section } from "@/components/site/section";
 import { SocialLinks } from "@/components/site/social-links";
 import { getSettings } from "@/lib/data";
 import { brands, clients, honours, shows } from "@/lib/footprints";
-import { whatsappLink } from "@/lib/media";
+import { phoneNumbers, whatsappLink } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 export default async function AboutPage() {
   const s = await getSettings();
   const whatsapp = whatsappLink(s.whatsapp_number);
+  const phones = phoneNumbers(s.contact_phone);
 
   return (
     <>
@@ -80,8 +81,19 @@ export default async function AboutPage() {
             <h2 className="font-display text-3xl font-bold sm:text-4xl">Get in touch</h2>
             <dl className="mt-6 space-y-4">
               {s.address && <Contact label="Visit us" value={<span className="whitespace-pre-line">{s.address}</span>} />}
-              {s.contact_phone && (
-                <Contact label="Call" value={<a href={`tel:${s.contact_phone}`} className="hover:text-brand">{s.contact_phone}</a>} />
+              {phones.length > 0 && (
+                <Contact
+                  label="Call"
+                  value={
+                    <span className="flex flex-col">
+                      {phones.map((p) => (
+                        <a key={p.href} href={p.href} className="hover:text-brand">
+                          {p.label}
+                        </a>
+                      ))}
+                    </span>
+                  }
+                />
               )}
               {whatsapp && (
                 <Contact
