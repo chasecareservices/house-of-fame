@@ -1,13 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { EventCard, ProductCard } from "@/components/site/cards";
 import { Gallery } from "@/components/site/gallery";
+import { HeroSlideshow, type Slide } from "@/components/site/hero-slideshow";
 import { Section } from "@/components/site/section";
 import { SocialLinks } from "@/components/site/social-links";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { getEvents, getFeaturedProducts, getLookbook, getSettings } from "@/lib/data";
 import { site } from "@/lib/site";
-import { workHighlights } from "@/lib/work";
+import { heroSlides, workHighlights } from "@/lib/work";
 import { publicUrl } from "@/lib/storage";
 
 export default async function FashionPage() {
@@ -18,40 +18,67 @@ export default async function FashionPage() {
     getEvents(),
   ]);
   const hero = publicUrl("site", settings.hero_image_path);
+  // A hero photo set in Admin -> Settings leads the slideshow.
+  const slides: Slide[] = hero ? [{ url: hero, alt: "", caption: site.name }, ...heroSlides] : heroSlides;
   const nextEvent = events.upcoming[0] ?? null;
   const teaser = firstParagraph(settings.about_story);
 
   return (
     <>
-      {/* Hero */}
+      {/* Hero: text with a model slideshow (background on phones, framed panel on large screens) */}
       <section className="relative isolate overflow-hidden bg-foreground text-background">
-        {hero && (
-          <>
-            <Image src={hero} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/50 to-black/10" />
-          </>
-        )}
-        <div className="mx-auto flex min-h-[75vh] max-w-6xl flex-col justify-center px-4 py-24 sm:px-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-accent">
-            Accra · Since 2014
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl leading-tight font-bold sm:text-7xl">
-            {settings.hero_title || site.name}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg opacity-90">{settings.hero_subtitle || site.tagline}</p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link
-              href="/shop"
-              className="rounded-full bg-accent px-8 py-3 font-semibold text-foreground transition hover:bg-accent-light"
-            >
-              Shop Now
-            </Link>
+        <HeroSlideshow
+          slides={slides}
+          className="absolute inset-0 -z-10 lg:hidden"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground via-foreground/75 to-foreground/30 lg:hidden" />
+        {/* Soft gold glow behind the frame */}
+        <div
+          className="absolute top-1/2 right-[-10%] -z-10 hidden size-[40rem] -translate-y-1/2 rounded-full bg-accent/10 blur-3xl lg:block"
+          aria-hidden="true"
+        />
+
+        <div className="mx-auto grid min-h-[80vh] max-w-6xl items-center gap-12 px-4 py-24 sm:px-6 lg:min-h-[85vh] lg:grid-cols-[1.1fr_1fr] lg:py-20">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-accent">
+              Accra · Since 2014
+            </p>
+            <h1 className="mt-4 max-w-3xl font-display text-5xl leading-tight font-bold sm:text-7xl">
+              {settings.hero_title || site.name}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg opacity-90">{settings.hero_subtitle || site.tagline}</p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link
+                href="/shop"
+                className="rounded-full bg-accent px-8 py-3 font-semibold text-foreground transition hover:bg-accent-light"
+              >
+                Shop Now
+              </Link>
+              <Link
+                href="/models"
+                className="rounded-full border border-background/50 px-8 py-3 font-semibold transition hover:border-accent hover:text-accent"
+              >
+                Book a model
+              </Link>
+            </div>
             <Link
               href="/events"
-              className="rounded-full border border-background/50 px-8 py-3 font-semibold transition hover:border-accent hover:text-accent"
+              className="mt-8 inline-block text-sm font-medium opacity-80 transition hover:text-accent hover:opacity-100"
             >
-              Shows & Events
+              Shows & Events →
             </Link>
+          </div>
+
+          {/* Framed slideshow with a gold offset border */}
+          <div className="relative mx-auto hidden w-full max-w-md lg:block">
+            <div
+              className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border-2 border-accent/70"
+              aria-hidden="true"
+            />
+            <HeroSlideshow
+              slides={slides}
+              className="relative aspect-[4/5] rounded-[2rem] bg-brand shadow-2xl shadow-black/40"
+            />
           </div>
         </div>
       </section>

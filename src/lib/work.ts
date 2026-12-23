@@ -66,3 +66,14 @@ export const fameModels = [
   fm("d-smile", "Smiling headshot in a Fame Models vest"),
   fm("d-orange", "Model in an orange tee and mustard trousers"),
 ];
+
+/** Homepage hero slideshow: styled model looks and campaign shots (portrait photos crop best). */
+export const heroSlides = [
+  { ...fm("c-red-leather", "Fame Model in a red leather jacket"), caption: "Fame Models" },
+  { ...p("tecno-black-star", "Models with TECNO phones at Black Star Square"), caption: "TECNO campaign" },
+  { ...fm("d-orange", "Fame Model in an orange tee and mustard trousers"), caption: "Fame Models" },
+  { ...p("woodin-brick", "Model in a Woodin print tunic"), caption: "Woodin campaign" },
+  { ...fm("a-yellow-shirt", "Fame Model in a yellow shirt and tie"), caption: "Fame Models" },
+  { ...p("infinix-ghmw-2025", "Models for Infinix at Ghana Menswear Week 2025"), caption: "Infinix · Ghana Menswear Week" },
+  { ...fm("b-knit-vest", "Fame Model in a knit vest and tan trousers"), caption: "Fame Models" },
+];
