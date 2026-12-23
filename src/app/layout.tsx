@@ -9,10 +9,7 @@ const display = Outfit({ variable: "--font-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: `${site.name} | Model & Talent Agency, Events and Fashion in Accra`,
-    template: `%s | ${site.name}`,
-  },
+  title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
   openGraph: { siteName: site.name, locale: "en_GH", type: "website" },

@@ -6,8 +6,6 @@ import { getEvents } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Shows & Events",
-  description:
-    "Fashion shows and events by House of Fame in Accra: Ghana Menswear Week, Mr. Model Africa and more. Upcoming dates and photo galleries.",
   alternates: { canonical: "/events" },
 };
 
@@ -16,7 +14,7 @@ export default async function EventsPage() {
 
   return (
     <>
-      <PageIntro title="Shows & Events">Runway shows, launches and events, past and upcoming.</PageIntro>
+      <PageIntro title="Shows & Events" />
 
       <Section eyebrow="Save the date" title="Upcoming">
         {upcoming.length === 0 ? (

@@ -6,7 +6,7 @@ export const site = {
   name: "House of Fame",
   tagline: "Talents · Content · Events · Media",
   description:
-    "Accra-based agency for models and talent, events, fashion shows and content. Book a model, see our shows, and shop clothing and accessories online.",
+    "House of Fame (HOF) is an Accra based boutique agency established in 2014. The Agency specializes in Models, talent and Event management, Fashion show Consulting and production, TV and Online Content production.",
   location: "Accra, Ghana",
 } as const;
 

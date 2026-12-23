@@ -1,12 +1,11 @@
 /** Portfolio photos from client campaigns, grouped by client. Files live in public/work. */
-export type WorkGroup = { client: string; note: string; photos: { url: string; alt: string }[] };
+export type WorkGroup = { client: string; photos: { url: string; alt: string }[] };
 
 const p = (file: string, alt: string) => ({ url: `/work/${file}.webp`, alt });
 
 export const work: WorkGroup[] = [
   {
     client: "TECNO Mobile Ghana",
-    note: "Camon campaigns and Ghana Menswear Week 2024",
     photos: [
       p("tecno-black-star", "Two models with TECNO phones at Black Star Square, Accra"),
       p("tecno-ghmw-2024-selfie", "TECNO Camon 30 group selfie for Ghana Menswear Week 2024"),
@@ -20,7 +19,6 @@ export const work: WorkGroup[] = [
   },
   {
     client: "Infinix Mobile Ghana",
-    note: "Ghana Menswear Week 2025 with Google on Android",
     photos: [
       p("infinix-ghmw-2025", "Three models in green for Infinix at Ghana Menswear Week 2025"),
       p("infinix-ghmw-2025-selfie", "Infinix group selfie for Ghana Menswear Week 2025"),
@@ -28,7 +26,6 @@ export const work: WorkGroup[] = [
   },
   {
     client: "Woodin",
-    note: "Campaigns for Woodin Ghana, Togo and Benin",
     photos: [
       p("woodin-togo", "Three models in Woodin prints"),
       p("woodin-eid-togo", "Woodin Eid al-Adha campaign"),
@@ -70,10 +67,10 @@ export const fameModels = [
 /** Homepage hero slideshow: styled model looks and campaign shots (portrait photos crop best). */
 export const heroSlides = [
   { ...fm("c-red-leather", "Fame Model in a red leather jacket"), caption: "Fame Models" },
-  { ...p("tecno-black-star", "Models with TECNO phones at Black Star Square"), caption: "TECNO campaign" },
+  { ...p("tecno-black-star", "Models with TECNO phones at Black Star Square"), caption: "TECNO" },
   { ...fm("d-orange", "Fame Model in an orange tee and mustard trousers"), caption: "Fame Models" },
-  { ...p("woodin-brick", "Model in a Woodin print tunic"), caption: "Woodin campaign" },
+  { ...p("woodin-brick", "Model in a Woodin print tunic"), caption: "Woodin" },
   { ...fm("a-yellow-shirt", "Fame Model in a yellow shirt and tie"), caption: "Fame Models" },
-  { ...p("infinix-ghmw-2025", "Models for Infinix at Ghana Menswear Week 2025"), caption: "Infinix · Ghana Menswear Week" },
+  { ...p("infinix-ghmw-2025", "Models for Infinix at Ghana Menswear Week 2025"), caption: "Infinix" },
   { ...fm("b-knit-vest", "Fame Model in a knit vest and tan trousers"), caption: "Fame Models" },
 ];

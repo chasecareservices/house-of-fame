@@ -149,7 +149,7 @@ export default async function FashionPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand">Our story</p>
             <h2 className="mt-1 font-display text-3xl font-bold sm:text-4xl">Talents, content, events & media</h2>
             <p className="mt-4 text-lg text-muted">
-              {teaser || "An Accra-based boutique agency for models, talent, events, fashion shows and content."}
+              {teaser || site.description}
             </p>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
               <Link href="/about" className="font-semibold text-brand hover:underline">
@@ -163,24 +163,20 @@ export default async function FashionPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <TeaserLink
               href="/models"
-              title="Our models"
-              text="Fashion, commercial and fitness models and talent. Book a model."
-            />
-            <TeaserLink href="/events" title="Shows & events" text="Ghana Menswear Week, Mr. Model Africa and more." />
-            <TeaserLink href="/team" title="The team" text="The creatives behind every show and shoot." />
+              title="Our models" />
+            <TeaserLink href="/events" title="Shows & events" />
+            <TeaserLink href="/team" title="The team" />
             <TeaserLink
               href="/shop"
-              title="Shop online"
-              text="Clothing and accessories from designers. Card or Mobile Money."
-            />
+              title="Shop online" />
           </div>
         </div>
       </section>
 
       {/* Our work */}
       <Section
-        eyebrow="Our work"
-        title="Campaigns for TECNO, Infinix & Woodin"
+        eyebrow="Portfolio"
+        title="Our work"
         link={{ label: "See all our work", href: "/about#work" }}
       >
         <Gallery photos={workHighlights} aspect="aspect-[4/5]" columns="grid-cols-2 sm:grid-cols-3" />
@@ -212,11 +208,10 @@ export default async function FashionPage() {
   );
 }
 
-function TeaserLink({ href, title, text }: { href: string; title: string; text: string }) {
+function TeaserLink({ href, title }: { href: string; title: string }) {
   return (
     <Link href={href} className="group rounded-xl border border-border bg-white p-5 transition hover:border-brand">
       <p className="font-display text-lg font-bold group-hover:text-brand">{title}</p>
-      <p className="mt-1 text-sm text-muted">{text}</p>
     </Link>
   );
 }

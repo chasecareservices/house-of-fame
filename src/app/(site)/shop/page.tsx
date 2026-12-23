@@ -9,8 +9,6 @@ import { compareSizes, priceRange } from "@/lib/shop";
 
 export const metadata: Metadata = {
   title: "Shop",
-  description:
-    "Shop House of Fame clothing, tote bags and Made in Ghana merch online. Delivery in Accra, across Ghana and abroad. Pay by card or Mobile Money.",
   alternates: { canonical: "/shop" },
 };
 

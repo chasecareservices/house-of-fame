@@ -16,8 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/events/[slug]">):
   const cover = publicUrl("events", event.cover_image_path);
   return {
     title: event.title,
-    description:
-      event.description.slice(0, 160) || `${event.title} by House of Fame${event.venue ? `, ${event.venue}` : ""}.`,
+    description: event.description.slice(0, 160) || undefined,
     alternates: { canonical: `/events/${event.slug}` },
     openGraph: cover ? { images: [cover] } : undefined,
   };

@@ -7,8 +7,6 @@ import { publicUrl } from "@/lib/storage";
 
 export const metadata: Metadata = {
   title: "Team",
-  description:
-    "Meet the House of Fame team in Accra: founder Nana Mensah, photographers, stylists, event hosts and production crew. Book them for your next job.",
   alternates: { canonical: "/team" },
 };
 
@@ -17,7 +15,7 @@ export default async function TeamPage() {
 
   return (
     <>
-      <PageIntro title="Team">The people behind the brand.</PageIntro>
+      <PageIntro title="Team" />
       {/* Team group photo */}
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
         <figure className="relative aspect-[5/4] overflow-hidden rounded-3xl bg-surface sm:aspect-[16/9]">
@@ -30,7 +28,6 @@ export default async function TeamPage() {
             className="object-cover object-[center_35%]"
           />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-20 text-white sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">House of Fame</p>
             <p className="mt-2 font-display text-2xl font-bold sm:text-3xl">Talents · Content · Events · Media</p>
           </figcaption>
         </figure>

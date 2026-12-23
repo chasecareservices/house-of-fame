@@ -13,7 +13,7 @@ import { work } from "@/lib/work";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "House of Fame is an Accra-based boutique agency for models, talent, events, fashion shows and TV and online content, since 2014.",
+    "House of Fame (HOF) is an Accra based boutique agency established in 2014. The Agency specializes in Models, talent and Event management, Fashion show Consulting and production, TV and Online Content production.",
   alternates: { canonical: "/about" },
 };
 
@@ -24,9 +24,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageIntro title="About Us">
-        An Accra-based boutique agency for models, talent, events and media, since 2014.
-      </PageIntro>
+      <PageIntro title="About Us" />
 
       <Section title="Our story">
         <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
@@ -57,8 +55,7 @@ export default async function AboutPage() {
         <div className="space-y-12">
           {work.map((g) => (
             <div key={g.client}>
-              <h3 className="font-display text-xl font-semibold">{g.client}</h3>
-              <p className="mt-1 mb-4 text-sm text-muted">{g.note}</p>
+              <h3 className="mb-4 font-display text-xl font-semibold">{g.client}</h3>
               <Gallery photos={g.photos} aspect="aspect-[4/5]" columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" />
             </div>
           ))}
