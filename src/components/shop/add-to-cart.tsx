@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { cart, useCart } from "@/lib/cart";
-import { formatCedis } from "@/lib/format";
+import { priceLabel } from "@/lib/format";
 import { LOW_STOCK } from "@/lib/shop";
 
 type Variant = { id: string; size: string; colour: string; stock: number; price: number };
@@ -26,16 +26,18 @@ export function AddToCart({
 
   const selected = variants.find((v) => v.id === variantId) ?? null;
   const inCart = items.find((i) => i.variantId === variantId)?.quantity ?? 0;
-  const canAdd = selected && selected.stock > inCart;
-  const soldOut = variants.every((v) => v.stock === 0);
+  const canAdd = selected && selected.price > 0 && selected.stock > inCart;
+  const soldOut = variants.every((v) => v.stock === 0 || v.price <= 0);
   const showSizes = options.some((v) => v.size);
   const displayPrice = selected?.price ?? Math.min(...(variants.length ? variants.map((v) => v.price) : [product.price]));
 
   if (!variants.length || soldOut) {
     return (
       <>
-        <p className="mt-4 text-2xl">{formatCedis(displayPrice)}</p>
-        <p className="mt-6 rounded-xl bg-surface p-4 font-semibold">Sold out. Check back soon.</p>
+        <p className="mt-4 text-2xl">{priceLabel(displayPrice)}</p>
+        <p className="mt-6 rounded-xl bg-surface p-4 font-semibold">
+          {displayPrice > 0 ? "Sold out. Check back soon." : "Coming soon. Message us to order."}
+        </p>
       </>
     );
   }
@@ -63,7 +65,7 @@ export function AddToCart({
 
   return (
     <div className="mt-4 space-y-6">
-      <p className="text-2xl">{formatCedis(displayPrice)}</p>
+      <p className="text-2xl">{priceLabel(displayPrice)}</p>
 
       {colours.length > 1 || colours[0] ? (
         <fieldset>

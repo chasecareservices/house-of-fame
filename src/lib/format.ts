@@ -6,6 +6,11 @@ export function formatCedis(pesewas: number): string {
   })}`;
 }
 
+/** Shop price text: a price of 0 means the admin has not set one yet. */
+export function priceLabel(pesewas: number): string {
+  return pesewas > 0 ? formatCedis(pesewas) : "Price coming soon";
+}
+
 /** Parses a cedi amount typed by an admin ("250", "1,250.5") into pesewas. */
 export function parseCedis(input: string): number | null {
   const cleaned = input.replace(/[,\s]|GH₵|GHS/gi, "");

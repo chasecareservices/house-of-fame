@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { EventWithMedia, ModelWithImages, ProductWithImages } from "@/lib/data";
-import { formatCedis, formatDate } from "@/lib/format";
+import { formatDate, priceLabel } from "@/lib/format";
 import { publicUrl } from "@/lib/storage";
 import type { Event } from "@/lib/types";
 
@@ -80,7 +80,7 @@ export function ProductCard({ product, href }: { product: ProductWithImages; hre
         )}
       </div>
       <p className="mt-3 font-medium group-hover:text-brand">{product.name}</p>
-      <p className="text-sm text-muted">{formatCedis(product.price)}</p>
+      <p className="text-sm text-muted">{priceLabel(product.price)}</p>
     </Link>
   );
 }

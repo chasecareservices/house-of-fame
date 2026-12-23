@@ -57,6 +57,7 @@ export async function quoteCart(request: CartRequest): Promise<QuoteLine[]> {
       return { variantId: id, productId: "", slug: "", name: "", size: "", colour: "", unitPrice: 0, quantity: 0, stock: 0, problem: "unavailable" as const };
     }
     const quantity = Math.min(wanted, row.stock_qty);
+    const unitPrice = row.price_override ?? row.products.price;
     return {
       variantId: id,
       productId: row.products.id,
@@ -64,10 +65,10 @@ export async function quoteCart(request: CartRequest): Promise<QuoteLine[]> {
       name: row.products.name,
       size: row.size,
       colour: row.colour,
-      unitPrice: row.price_override ?? row.products.price,
+      unitPrice,
       quantity,
       stock: row.stock_qty,
-      problem: row.stock_qty === 0 ? ("sold_out" as const) : quantity < wanted ? ("reduced" as const) : null,
+      problem: row.stock_qty === 0 || unitPrice <= 0 ? ("sold_out" as const) : quantity < wanted ? ("reduced" as const) : null,
     };
   });
 }

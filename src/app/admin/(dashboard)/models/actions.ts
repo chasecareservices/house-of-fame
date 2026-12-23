@@ -45,8 +45,9 @@ export async function updateModel(id: string, _: ActionState, formData: FormData
   const row = readModel(formData);
   if (!row.name) return { error: "Name is required." };
   const { data: current } = await supabase.from("models").select("slug").eq("id", id).single();
-  // Draft profiles (slug "draft-…") get a web address from their real name on the first save.
-  const isDraft = current?.slug.startsWith("draft-") && !/^Model \d/.test(row.name);
+  // Placeholder profiles ("Fame Model 1", slug "fame-model-1") get a web address
+  // from their real name on the first save.
+  const isDraft = /^(draft|fame)-model-\d+$/.test(current?.slug ?? "") && !/^(Fame )?Model \d/.test(row.name);
   for (let attempt = 0; attempt < 3; attempt++) {
     const update = isDraft ? { ...row, slug: makeSlug(row.name, attempt) } : row;
     const { error } = await supabase.from("models").update(update).eq("id", id);

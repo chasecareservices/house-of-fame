@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ShopProduct } from "@/lib/data";
-import { formatCedis } from "@/lib/format";
+import { formatCedis, priceLabel } from "@/lib/format";
 import { LOW_STOCK, priceRange, totalStock } from "@/lib/shop";
 import { publicUrl } from "@/lib/storage";
 
@@ -39,7 +39,11 @@ export function ShopProductCard({ product }: { product: ShopProduct }) {
             {product.name.slice(0, 1)}
           </div>
         )}
-        {stock === 0 ? (
+        {max <= 0 ? (
+          <span className="absolute top-3 left-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-foreground">
+            Coming soon
+          </span>
+        ) : stock === 0 ? (
           <span className="absolute top-3 left-3 rounded-full bg-foreground px-3 py-1 text-xs font-semibold text-background">
             Sold out
           </span>
@@ -51,7 +55,7 @@ export function ShopProductCard({ product }: { product: ShopProduct }) {
       </div>
       <p className="mt-3 font-medium group-hover:text-brand">{product.name}</p>
       <p className="text-sm text-muted">
-        {min === max ? formatCedis(min) : `From ${formatCedis(min)}`}
+        {min === max || min <= 0 ? priceLabel(max) : `From ${formatCedis(min)}`}
       </p>
     </Link>
   );
