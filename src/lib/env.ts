@@ -37,3 +37,13 @@ export const publicEnv = {
     return required("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", publishableKey);
   },
 };
+
+/** Names of the variables the admin needs that are not set (never their values). */
+export function missingAdminEnv(): string[] {
+  const missing: string[] = [];
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) missing.push("NEXT_PUBLIC_SUPABASE_URL");
+  if (!publishableKey) missing.push("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or NEXT_PUBLIC_SUPABASE_ANON_KEY)");
+  if (!(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY))
+    missing.push("SUPABASE_SECRET_KEY (or SUPABASE_SERVICE_ROLE_KEY)");
+  return missing;
+}
