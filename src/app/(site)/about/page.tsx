@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 import { ContactForm } from "@/components/forms/contact-form";
+import { BrandCard, TextCard } from "@/components/site/footprints";
 import { Section } from "@/components/site/section";
 import { SocialLinks } from "@/components/site/social-links";
 import { getSettings } from "@/lib/data";
+import { brands, clients, honours, shows } from "@/lib/footprints";
 import { whatsappLink } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Our story, how to reach us, and our delivery and returns policy.",
+  description:
+    "House of Fame is an Accra-based boutique agency for models, talent, events, fashion shows and TV and online content, since 2014.",
 };
 
 export default async function AboutPage() {
@@ -17,7 +20,9 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageIntro title="About Us">Our story, mission and vision.</PageIntro>
+      <PageIntro title="About Us">
+        An Accra-based boutique agency for models, talent, events and media, since 2014.
+      </PageIntro>
 
       <Section title="Our story">
         <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
@@ -27,6 +32,44 @@ export default async function AboutPage() {
           <div className="space-y-6">
             {s.mission && <Statement title="Mission" text={s.mission} />}
             {s.vision && <Statement title="Vision" text={s.vision} />}
+            <div className="rounded-xl border border-border bg-white p-6">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.25em] text-brand">Notable clients</h3>
+              <ul className="mt-3 space-y-2">
+                {clients.map((c) => (
+                  <li key={c} className="flex gap-2">
+                    <span aria-hidden="true" className="text-accent">●</span>
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="footprints" eyebrow="What we do" title="Our footprints" className="pt-0">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {brands.map((b) => (
+            <BrandCard key={b.name} item={b} />
+          ))}
+        </div>
+
+        <div className="mt-12 grid gap-10 lg:grid-cols-2">
+          <div>
+            <h3 className="font-display text-2xl font-semibold">Honours</h3>
+            <div className="mt-4 space-y-4">
+              {honours.map((h) => (
+                <TextCard key={h.name} item={h} />
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className="font-display text-2xl font-semibold">TV & online shows</h3>
+            <div className="mt-4 space-y-4">
+              {shows.map((h) => (
+                <TextCard key={h.name} item={h} />
+              ))}
+            </div>
           </div>
         </div>
       </Section>

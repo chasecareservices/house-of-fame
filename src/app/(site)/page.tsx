@@ -32,7 +32,7 @@ export default async function FashionPage() {
         )}
         <div className="mx-auto flex min-h-[75vh] max-w-6xl flex-col justify-center px-4 py-24 sm:px-6">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-accent">
-            The latest collection
+            Accra · Since 2014
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-5xl leading-tight font-bold sm:text-7xl">
             {settings.hero_title || site.name}
@@ -86,19 +86,24 @@ export default async function FashionPage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 md:grid-cols-2 md:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand">Our story</p>
-            <h2 className="mt-1 font-display text-3xl font-bold sm:text-4xl">More than fashion</h2>
+            <h2 className="mt-1 font-display text-3xl font-bold sm:text-4xl">Talents, content, events & media</h2>
             <p className="mt-4 text-lg text-muted">
-              {teaser || "Designs, models and runway shows from the heart of Accra."}
+              {teaser || "An Accra-based boutique agency for models, talent, events, fashion shows and content."}
             </p>
-            <Link href="/about" className="mt-6 inline-block font-semibold text-brand hover:underline">
-              About us →
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+              <Link href="/about" className="font-semibold text-brand hover:underline">
+                About us →
+              </Link>
+              <Link href="/about#footprints" className="font-semibold text-brand hover:underline">
+                Our footprints →
+              </Link>
+            </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <TeaserLink href="/models" title="Our models" text="Meet the faces of the brand and book a model." />
-            <TeaserLink href="/events" title="Shows & events" text="Runway shows, launches and galleries." />
-            <TeaserLink href="/team" title="The team" text="The people behind every collection." />
-            <TeaserLink href="/shop" title="Shop online" text="Pay by card or Mobile Money." />
+            <TeaserLink href="/models" title="Our models" text="Fashion, commercial and fitness models and talent. Book a model." />
+            <TeaserLink href="/events" title="Shows & events" text="Ghana Menswear Week, Mr. Model Africa and more." />
+            <TeaserLink href="/team" title="The team" text="The creatives behind every show and shoot." />
+            <TeaserLink href="/shop" title="Shop online" text="Clothing and accessories from designers. Card or Mobile Money." />
           </div>
         </div>
       </section>
