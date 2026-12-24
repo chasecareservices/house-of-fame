@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AdminPageHeader } from "@/components/admin/page-header";
 import { requireAdmin } from "@/lib/auth";
+import { paystackMode } from "@/lib/paystack";
 
 export const instant = false;
 
@@ -31,6 +32,15 @@ export default async function AdminHome() {
   return (
     <>
       <AdminPageHeader title="Dashboard" description="What needs your attention today." />
+      {paystackMode() !== "live" && (
+        <Link
+          href="/admin/payments"
+          className="mb-6 block rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 hover:border-amber-500"
+        >
+          <strong>Online payment isn&apos;t live yet.</strong> Customers can&apos;t pay on the site until the Paystack
+          live key is added. See Payments &amp; email →
+        </Link>
+      )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((t) => (
           <Link

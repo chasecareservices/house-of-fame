@@ -30,7 +30,13 @@ const groups = [
       { label: "Newsletter", href: "/admin/newsletter" },
     ],
   },
-  { title: "Site", items: [{ label: "Settings", href: "/admin/settings" }] },
+  {
+    title: "Site",
+    items: [
+      { label: "Settings", href: "/admin/settings" },
+      { label: "Payments & email", href: "/admin/payments" },
+    ],
+  },
 ];
 
 export function AdminNav() {

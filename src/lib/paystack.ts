@@ -17,6 +17,25 @@ export function paystackConfigured(): boolean {
   return Boolean(process.env.PAYSTACK_SECRET_KEY);
 }
 
+/** "live" or "test" from the key's prefix, "invalid" for anything else; null when unset. Never the key itself. */
+export function paystackMode(): "live" | "test" | "invalid" | null {
+  const key = process.env.PAYSTACK_SECRET_KEY;
+  if (!key) return null;
+  if (key.startsWith("sk_live_")) return "live";
+  if (key.startsWith("sk_test_")) return "test";
+  return "invalid";
+}
+
+/** Asks Paystack whether the key works, without creating anything. */
+export async function checkPaystackKey(): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    await call("/transaction?perPage=1");
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : "Could not reach Paystack." };
+  }
+}
+
 type PaystackResponse<T> = { status: boolean; message: string; data: T };
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
